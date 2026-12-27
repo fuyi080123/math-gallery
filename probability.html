@@ -1,0 +1,816 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>MATH // GALLERY — VOL. 03 偶然的秩序 · Stochastic Order</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,600&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&family=Noto+Serif+SC:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles/gallery.css" />
+  <link rel="stylesheet" href="./styles/probability.css" />
+</head>
+<body class="prob-page">
+  <!-- Opening Museum Curtain -->
+  <div id="preloader" class="preloader" aria-hidden="true">
+    <div class="preloader-inner">
+      <div class="preloader-meta mono">
+        <span>MATH // GALLERY · VOL. 03</span>
+        <span id="preloader-prob">P(Ω) = 1.000</span>
+      </div>
+      <div class="preloader-counter serif" id="preloader-count">000</div>
+      <div class="preloader-bar"><span id="preloader-fill"></span></div>
+      <div class="preloader-sub mono">INITIALIZING STOCHASTIC FIELD &amp; GAUSSIAN MANIFOLD</div>
+    </div>
+  </div>
+
+  <!-- Global Fixed Dynamic Noise Contour Undercurrent -->
+  <canvas id="contour-canvas" aria-hidden="true"></canvas>
+
+  <!-- Fixed Editorial Top Telemetry Bar -->
+  <header class="hud-header">
+    <div class="hud-left">
+      <a href="./index.html" class="brand" title="返回 MATH // GALLERY 总览大厅">
+        <span class="brand-dot"></span>
+        <span class="mono brand-name">MATH // GALLERY</span>
+      </a>
+      <nav class="hud-vols mono" aria-label="Exhibition Volumes">
+        <a href="./index.html" class="hud-vol-link">HALL</a>
+        <a href="./linear.html" class="hud-vol-link">01 LINEAR</a>
+        <a href="./analysis.html" class="hud-vol-link">02 ANALYSIS</a>
+        <a href="./probability.html" class="hud-vol-link is-active">03 PROBABILITY</a>
+      </nav>
+    </div>
+
+    <div class="hud-center mono">
+      <span id="hud-section">01 / OVERTURE</span>
+      <span class="hud-divider"></span>
+      <span id="hud-axis">AXIS: Y ↓</span>
+    </div>
+
+    <div class="hud-right">
+      <div class="hud-telemetry mono">
+        <span id="hud-velocity">v 0000</span>
+        <span class="hud-sep">|</span>
+        <span id="hud-progress">00%</span>
+      </div>
+      <div class="audio-control" id="audio-control">
+        <button id="audio-toggle" class="audio-btn mono" type="button" aria-pressed="false" title="Toggle Precision Acoustics &amp; Cello Ambience">
+          <span class="audio-dot"></span>
+          <span id="audio-label">AUDIO: OFF</span>
+        </button>
+        <button id="audio-level-trigger" class="audio-level-btn mono" type="button" aria-expanded="false" aria-label="Adjust Master Audio Level">60%</button>
+        <div class="audio-popover mono" role="region" aria-label="Master Audio Level">
+          <div class="audio-pop-head">
+            <span>MASTER LEVEL</span>
+            <span id="audio-vol-val" class="klein-text">60%</span>
+          </div>
+          <input id="audio-volume" type="range" min="0" max="100" step="1" value="60" />
+          <div class="audio-pop-foot">SOFT LIMITER · SAVED LOCALLY</div>
+        </div>
+      </div>
+      <button id="menu-toggle" class="menu-btn mono" type="button" aria-expanded="false">
+        <span>INDEX</span>
+        <span class="menu-bars"><i></i><i></i></span>
+      </button>
+    </div>
+    <div class="hud-progress-track"><div id="hud-progress-bar"></div></div>
+  </header>
+
+  <!-- Fullscreen Curtain Navigation Menu -->
+  <nav id="curtain-menu" class="curtain-menu" aria-hidden="true">
+    <div class="curtain-grid">
+      <div class="curtain-col-left">
+        <p class="mono label-klein-bright">MATH // GALLERY — VOL. 03 STOCHASTIC ORDER</p>
+        <div class="curtain-vol-switch mono">
+          <a href="./index.html" class="curtain-vol-link">HALL · 总览大厅</a>
+          <a href="./linear.html" class="curtain-vol-link">VOL. 01 · LINEAR ALGEBRA</a>
+          <a href="./analysis.html" class="curtain-vol-link">VOL. 02 · MATHEMATICAL ANALYSIS</a>
+          <a href="./probability.html" class="curtain-vol-link is-current">VOL. 03 · STOCHASTIC ORDER</a>
+        </div>
+        <ul class="curtain-links">
+          <li><button type="button" data-scroll-to="#hero"><span class="mono">01</span><span class="serif">Overture · 高斯钟形序章</span></button></li>
+          <li><button type="button" data-scroll-to="#manifesto"><span class="mono">02</span><span class="serif">Manifesto · 随机中的秩序</span></button></li>
+          <li><button type="button" data-scroll-to="#gallery-runway"><span class="mono">03</span><span class="serif">Exhibition → 概率统计六大展板</span></button></li>
+          <li><button type="button" data-scroll-to="#sandbox"><span class="mono">04</span><span class="serif">Distribution Lab · 分布卡尺实验台</span></button></li>
+          <li><button type="button" data-scroll-to="#markov"><span class="mono">05</span><span class="serif">Stochastic Flow · 布朗运动与马尔可夫</span></button></li>
+        </ul>
+      </div>
+      <div class="curtain-col-right mono">
+        <div class="curtain-spec">
+          <div class="spec-row"><span>SUBJECT</span><span>PROBABILITY &amp; APPLIED STATISTICS</span></div>
+          <div class="spec-row"><span>EXHIBITS</span><span>6 CALIBRATIONS + 2 LABS</span></div>
+          <div class="spec-row"><span>PIGMENT</span><span>IKB #002FA7 (KLEIN BLUE)</span></div>
+          <div class="spec-row"><span>TRAJECTORY</span><span>DESCEND ↓ → TRAVERSE → ↓</span></div>
+        </div>
+        <p class="curtain-quote serif">
+          “A single throw is chaos; a thousand throws reveal the hidden architecture of reality.”
+        </p>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Main Document Flow -->
+  <main id="smooth-content">
+    <!-- =========================================================
+         ACT I · 3D GAUSSIAN BELL HERO (VERTICAL)
+         ========================================================= -->
+    <section id="hero" class="hero">
+      <div class="hero-frame">
+        <div class="hero-corner top-left mono">
+          <span>FIG. 03 / BIVARIATE GAUSSIAN MANIFOLD</span>
+          <span>f(x, y) ∝ exp(−½ · xᵀ Σ⁻¹ x)</span>
+        </div>
+        <div class="hero-corner top-right mono">
+          <span>SPACE: (Ω, ℱ, P) · APPLIED STATISTICS</span>
+          <span id="hero-cursor-coord">z₁: +0.00  z₂: +0.00</span>
+        </div>
+
+        <div class="hero-holo-stage">
+          <canvas id="prob-hero-canvas"></canvas>
+          <div class="holo-reticle" aria-hidden="true">
+            <span class="reticle-ring"></span>
+            <span class="reticle-axis h"></span>
+            <span class="reticle-axis v"></span>
+          </div>
+        </div>
+
+        <div class="hero-typography">
+          <div class="hero-kicker mono">
+            <span class="klein-pill">VOL. 03</span>
+            <span>PROBABILITY THEORY &amp; STATISTICAL INFERENCE</span>
+          </div>
+          <h1 class="hero-title">
+            <span class="title-line">
+              <span class="serif-display">STOCHASTIC</span>
+              <span class="serif-italic klein-text">Order</span>
+            </span>
+            <span class="title-sub-cn">偶然的秩序 · 概率论与统计推断</span>
+          </h1>
+          <div class="hero-bottom-row">
+            <p class="hero-lead">
+              忘掉枯燥的排列组合套公式与查正态分布表。亲手撒下随机样本，看大数收敛、混沌炼成钟形曲线、贝叶斯面积击碎错觉，感受统计推断背后铁一般的数学秩序。
+            </p>
+            <div class="hero-actions">
+              <button type="button" class="btn-klein mono" data-scroll-to="#gallery-runway">
+                ENTER EXHIBITION →
+              </button>
+              <button type="button" class="btn-outline mono" data-scroll-to="#sandbox">
+                DISTRIBUTION LAB
+              </button>
+              <button type="button" class="btn-outline mono" data-scroll-to="#markov">
+                MARKOV PAVILION
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-scroll-cue mono">
+          <span>SCROLL TO DESCEND</span>
+          <div class="scroll-line"><i></i></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         ACT II · EDITORIAL MANIFESTO (DARK OBSIDIAN CONTRAST BAND)
+         ========================================================= -->
+    <section id="manifesto" class="manifesto">
+      <div class="manifesto-inner">
+        <div class="manifesto-header">
+          <span class="mono label-klein-bright">02 / CURATORIAL MANIFESTO · APPLIED STATISTICS</span>
+          <h2 class="manifesto-headline serif">
+            单次是偶然的迷雾，<br />
+            <em>统计听见了秩序的规律。</em>
+          </h2>
+        </div>
+
+        <div class="manifesto-spread">
+          <div class="manifesto-card arithmetic-card">
+            <div class="card-tag mono">THE TEXTBOOK ILLUSION</div>
+            <div class="struck-formula mono">
+              <div class="formula-row">查附表二：Φ(1.96) = 0.9750</div>
+              <div class="formula-row">P(A|B) = P(B|A)P(A) / Σ P(B|Aᵢ)P(Aᵢ)</div>
+              <div class="formula-row">β̂₁ = Σ(xᵢ−x̄)(yᵢ−ȳ) / Σ(xᵢ−x̄)²</div>
+            </div>
+            <p class="card-desc">
+              背诵贝叶斯分式、套用最小二乘公式、机械查 t 分布表——这些步骤计算机一微秒就能做完。统计学的灵魂，是理解不确定性如何聚合成必然，以及如何用有限样本稳健推断未知世界。
+            </p>
+          </div>
+
+          <div class="manifesto-card geometry-card">
+            <div class="card-tag mono">THE STATISTICAL ESSENCE</div>
+            <div class="essence-grid">
+              <div class="essence-item">
+                <span class="mono klein-index">01</span>
+                <div>
+                  <h3>大数收敛与中心极限</h3>
+                  <p>无论底层世界多么畸形偏斜，只要不断独立抽样取均值，正态钟形曲线便必然浮现。</p>
+                </div>
+              </div>
+              <div class="essence-item">
+                <span class="mono klein-index">02</span>
+                <div>
+                  <h3>贝叶斯即面积切割</h3>
+                  <p>条件概率不是晦涩的分式，而是在新证据出现后，把可能性的几何面积重新裁剪。</p>
+                </div>
+              </div>
+              <div class="essence-item">
+                <span class="mono klein-index">03</span>
+                <div>
+                  <h3>最小二乘与置信区间</h3>
+                  <p>回归线是令残差正方形总面积最小的唯一平衡，95% 置信度是对抽样程序长期命中率的承诺。</p>
+                </div>
+              </div>
+              <div class="essence-item">
+                <span class="mono klein-index">04</span>
+                <div>
+                  <h3>随机漫步与稳态特征轴</h3>
+                  <p>布朗运动扩散出高斯光环，马尔可夫链则沿着转移矩阵的特征向量收敛至永恒稳态。</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="manifesto-transition mono">
+          <span>NEXT PHASE: HORIZONTAL STOCHASTIC CORRIDOR</span>
+          <span class="transition-arrow">↓ TURNS INTO →</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         ACT III · PINNED HORIZONTAL GALLERY (6 SOLEMN PLAY PLATES)
+         ========================================================= -->
+    <section id="gallery-runway" class="gallery-runway">
+      <div class="gallery-sticky">
+        <div class="gallery-topbar mono">
+          <div class="gallery-topbar-left">
+            <span class="klein-dot-sm"></span>
+            <span>03 / PROBABILITY &amp; STATISTICS CORRIDOR</span>
+          </div>
+          <div class="gallery-topbar-right">
+            <div class="calibration-pips" id="calibration-pips" title="Statistical Calibrations Discovered">
+              <span class="pip-label">DISCOVERY</span>
+              <i class="pip" data-pip="1"></i>
+              <i class="pip" data-pip="2"></i>
+              <i class="pip" data-pip="3"></i>
+              <i class="pip" data-pip="4"></i>
+              <i class="pip" data-pip="5"></i>
+              <i class="pip" data-pip="6"></i>
+            </div>
+            <span id="gallery-plate-indicator">PLATE 01 / 06</span>
+          </div>
+        </div>
+
+        <div id="gallery-track" class="gallery-track">
+          <!-- PLATE 01: LAW OF LARGE NUMBERS -->
+          <article class="plate" data-plate="01" id="plate-el-1">
+            <div class="plate-editorial">
+              <div>
+                <div class="plate-meta mono">
+                  <span class="plate-num">PLATE 01</span>
+                  <span>LAW OF LARGE NUMBERS</span>
+                </div>
+                <h2 class="plate-title serif">
+                  大数的收敛<br /><em>Chaos Into Law</em>
+                </h2>
+              </div>
+
+              <div class="calibration-card" id="calib-card-1">
+                <div class="calib-head mono">
+                  <span class="calib-tag">CALIBRATION 01</span>
+                  <span class="calib-state" data-calib-state>AWAITING</span>
+                </div>
+                <p class="calib-prompt">
+                  点击右侧画布或下方按钮累积至 <strong>N ≥ 250 次随机试验</strong>，观察剧烈抖动的经验频率被压入克莱因蓝漏斗，误差收窄至 <strong>±0.025 以内</strong>。
+                </p>
+                <div class="calib-epiphany" data-calib-epiphany>
+                  <span class="mono klein-text">EPIPHANY · 频率锚定概率</span>
+                  <p>单次抛掷毫无规律，但当样本量攀升，随机涨落彼此抵消，误差以 1/√n 的铁律向真实概率收敛。</p>
+                </div>
+              </div>
+
+              <div class="plate-telemetry mono" id="telemetry-prob-1">
+                <div class="tele-box">
+                  <span class="tele-label">TRIALS (N)</span>
+                  <span class="tele-val" data-field="n">18</span>
+                </div>
+                <div class="tele-box">
+                  <span class="tele-label">EMPIRICAL p̂</span>
+                  <span class="tele-val klein-text" data-field="freq">0.500</span>
+                </div>
+                <div class="tele-box">
+                  <span class="tele-label">|p̂ − p| ERR</span>
+                  <span class="tele-val" data-field="err">0.000</span>
+                </div>
+              </div>
+
+              <details class="def-drawer">
+                <summary class="mono"><span>DEF. 数学注脚</span><i>+</i></summary>
+                <p>大数定律（LLN）：独立同分布随机变量序列的样本均值 X̄ₙ 依概率收敛于理论期望 μ，方差以 σ²/n 衰减。</p>
+              </details>
+
+              <div class="plate-presets mono">
+                <button type="button" id="btn-lln-50">+50 TRIALS</button>
+                <button type="button" id="btn-lln-300" class="btn-inline-klein">+300 TRIALS</button>
+                <button type="button" id="btn-lln-reset">RESET</button>
+              </div>
+            </div>
+            <div class="plate-canvas-wrap">
+              <canvas class="la-canvas" id="canvas-prob-1"></canvas>
+              <div class="canvas-caption mono">CLICK CANVAS TO SAMPLE · DRAG BLUE LINE TO CHANGE TRUE p</div>
+            </div>
+          </article>
+
+          <!-- PLATE 02: CENTRAL LIMIT THEOREM -->
+          <article class="plate" data-plate="02" id="plate-el-2">
+            <div class="plate-editorial">
+              <div>
+                <div class="plate-meta mono">
+                  <span class="plate-num">PLATE 02</span>
+                  <span>CENTRAL LIMIT THEOREM</span>
+                </div>
+                <h2 class="plate-title serif">
+                  中心极限定理<br /><em>Alchemy of the Bell</em>
+                </h2>
+              </div>
+
+              <div class="calibration-card" id="calib-card-2">
+                <div class="calib-head mono">
+                  <span class="calib-tag">CALIBRATION 02</span>
+                  <span class="calib-state" data-calib-state>AWAITING</span>
+                </div>
+                <p class="calib-prompt">
+                  当前母体是极端的<strong>双峰 U 形混沌分布</strong>。拖动下方样本量滑块至 <strong>n ≥ 16</strong>，亲眼见证畸形分布被“炼”成完美正态钟形曲线。
+                </p>
+                <div class="calib-epiphany" data-calib-epiphany>
+                  <span class="mono klein-text">EPIPHANY · 统计学的万有引力</span>
+                  <p>不管原始世界长得多么古怪，只要独立抽样求平均，正态分布就是宇宙中无法逃逸的几何吸引子。</p>
+                </div>
+              </div>
+
+              <div class="prob-slider-box mono">
+                <div class="prob-slider-head">
+                  <span>SAMPLE SIZE n PER MEAN</span>
+                  <span id="clt-n-val" class="klein-text">n = 1</span>
+                </div>
+                <input id="clt-n-slider" type="range" min="1" max="30" step="1" value="1" />
+              </div>
+
+              <details class="def-drawer">
+                <summary class="mono"><span>DEF. 数学注脚</span><i>+</i></summary>
+                <p>中心极限定理（CLT）：只要总体方差 σ² 有限，样本均值 X̄ₙ 的分布随 n 增大必收敛于正态分布 N(μ, σ²/n)。</p>
+              </details>
+
+              <div class="plate-presets mono">
+                <button type="button" data-clt-parent="ushape" class="btn-inline-klein">U-SHAPED</button>
+                <button type="button" data-clt-parent="skewed">SKEWED</button>
+                <button type="button" data-clt-parent="uniform">UNIFORM</button>
+              </div>
+            </div>
+            <div class="plate-canvas-wrap">
+              <canvas class="la-canvas" id="canvas-prob-2"></canvas>
+              <div class="canvas-caption mono">3,200 SAMPLE MEANS VS THEORETICAL GAUSSIAN CURVE</div>
+            </div>
+          </article>
+
+          <!-- PLATE 03: BAYES' THEOREM -->
+          <article class="plate" data-plate="03" id="plate-el-3">
+            <div class="plate-editorial">
+              <div>
+                <div class="plate-meta mono">
+                  <span class="plate-num">PLATE 03</span>
+                  <span>BAYES' THEOREM · AREA INTUITION</span>
+                </div>
+                <h2 class="plate-title serif">
+                  贝叶斯的裁剪<br /><em>Updating Reality</em>
+                </h2>
+              </div>
+
+              <div class="calibration-card" id="calib-card-3">
+                <div class="calib-head mono">
+                  <span class="calib-tag">CALIBRATION 03</span>
+                  <span class="calib-state" data-calib-state>AWAITING</span>
+                </div>
+                <p class="calib-prompt">
+                  向左拖动正方形中间的黑色竖线，把罕见病先验 <strong>P(H) 压低到 5% 以下</strong>——哪怕检测准确率高达 95%，看看阳性结果里真正患病的蓝色占比有多惊人。
+                </p>
+                <div class="calib-epiphany" data-calib-epiphany>
+                  <span class="mono klein-text">EPIPHANY · 击碎基率谬误</span>
+                  <p>健康人群体太庞大，哪怕误报率只有 10%，红色假阳性面积仍碾压蓝色真阳性——这就是贝叶斯思维的核心力量。</p>
+                </div>
+              </div>
+
+              <div class="plate-telemetry mono" id="telemetry-prob-3">
+                <div class="tele-box">
+                  <span class="tele-label">PRIOR P(H)</span>
+                  <span class="tele-val" data-field="prior">25%</span>
+                </div>
+                <div class="tele-box">
+                  <span class="tele-label">FALSE POS</span>
+                  <span class="tele-val crimson-text" data-field="fpr">10%</span>
+                </div>
+                <div class="tele-box">
+                  <span class="tele-label">POSTERIOR</span>
+                  <span class="tele-val klein-text" data-field="post">76.0%</span>
+                </div>
+              </div>
+
+              <details class="def-drawer">
+                <summary class="mono"><span>DEF. 数学注脚</span><i>+</i></summary>
+                <p>贝叶斯定理 P(H|E) = P(E|H)P(H) / [P(E|H)P(H) + P(E|¬H)P(¬H)]，在几何上就是“蓝色真阳性面积 ÷ (蓝色 + 红色总阳性面积)”。</p>
+              </details>
+
+              <div class="plate-presets mono">
+                <button type="button" data-bayes-preset="rare">RARE DISEASE (2%)</button>
+                <button type="button" data-bayes-preset="balanced">BALANCED (25%)</button>
+                <button type="button" data-bayes-preset="strict">ULTRA-CLEAN TEST</button>
+              </div>
+            </div>
+            <div class="plate-canvas-wrap">
+              <canvas class="la-canvas" id="canvas-prob-3"></canvas>
+              <div class="canvas-caption mono">DRAG VERTICAL PRIOR &amp; HORIZONTAL SENSITIVITY LINES</div>
+            </div>
+          </article>
+
+          <!-- PLATE 04: ORDINARY LEAST SQUARES -->
+          <article class="plate" data-plate="04" id="plate-el-4">
+            <div class="plate-editorial">
+              <div>
+                <div class="plate-meta mono">
+                  <span class="plate-num">PLATE 04</span>
+                  <span>ORDINARY LEAST SQUARES</span>
+                </div>
+                <h2 class="plate-title serif">
+                  最小二乘平衡<br /><em>Minimizing Squares</em>
+                </h2>
+              </div>
+
+              <div class="calibration-card" id="calib-card-4">
+                <div class="calib-head mono">
+                  <span class="calib-tag">CALIBRATION 04</span>
+                  <span class="calib-state" data-calib-state>AWAITING</span>
+                </div>
+                <p class="calib-prompt">
+                  拖动蓝色直线的左右端点，让所有<strong>残差正方形的总面积 Σeᵢ² 收缩至最优值的 1.04 倍以内</strong>（也可直接拖动任意黑色数据点感受异常值的杠杆拉力）。
+                </p>
+                <div class="calib-epiphany" data-calib-epiphany>
+                  <span class="mono klein-text">EPIPHANY · 残差平方和的几何谷底</span>
+                  <p>回归直线绝非随手画的平均线，而是让这些残差正方形总面积严格达到最小值的唯一几何投影解。</p>
+                </div>
+              </div>
+
+              <div class="plate-telemetry mono" id="telemetry-prob-4">
+                <div class="tele-box">
+                  <span class="tele-label">SLOPE β₁</span>
+                  <span class="tele-val klein-text" data-field="slope">0.15</span>
+                </div>
+                <div class="tele-box">
+                  <span class="tele-label">YOUR SSE</span>
+                  <span class="tele-val crimson-text" data-field="sse">3.82</span>
+                </div>
+                <div class="tele-box">
+                  <span class="tele-label">OLS MIN</span>
+                  <span class="tele-val klein-text" data-field="ols">0.34</span>
+                </div>
+              </div>
+
+              <details class="def-drawer">
+                <summary class="mono"><span>DEF. 数学注脚</span><i>+</i></summary>
+                <p>普通最小二乘法（OLS）求解 min Σ(yᵢ − β₀ − β₁xᵢ)²，在线性代数视角下正是将观测向量 y 正交投影到设计矩阵 X 的列空间。</p>
+              </details>
+
+              <div class="plate-presets mono">
+                <button type="button" id="btn-ols-snap" class="btn-inline-klein">SNAP TO OLS OPTIMUM</button>
+                <button type="button" id="btn-ols-reset">RESET LINE</button>
+              </div>
+            </div>
+            <div class="plate-canvas-wrap">
+              <canvas class="la-canvas" id="canvas-prob-4"></canvas>
+              <div class="canvas-caption mono">DRAG BLUE LINE HANDLES OR BLACK DATA POINTS</div>
+            </div>
+          </article>
+
+          <!-- PLATE 05: 95% CONFIDENCE INTERVALS -->
+          <article class="plate" data-plate="05" id="plate-el-5">
+            <div class="plate-editorial">
+              <div>
+                <div class="plate-meta mono">
+                  <span class="plate-num">PLATE 05</span>
+                  <span>95% CONFIDENCE INTERVALS</span>
+                </div>
+                <h2 class="plate-title serif">
+                  置信区间的真相<br /><em>The 95% Promise</em>
+                </h2>
+              </div>
+
+              <div class="calibration-card" id="calib-card-5">
+                <div class="calib-head mono">
+                  <span class="calib-tag">CALIBRATION 05</span>
+                  <span class="calib-state" data-calib-state>AWAITING</span>
+                </div>
+                <p class="calib-prompt">
+                  反复点击画布或按钮抽取至少 <strong>80 组独立样本区间</strong>。真值 μ 纹丝不动，跳动的是置信区间——亲眼看到为什么必然会有约 5% 变红落空。
+                </p>
+                <div class="calib-epiphany" data-calib-epiphany>
+                  <span class="mono klein-text">EPIPHANY · 随机的是区间，而非真值</span>
+                  <p>95% 置信度不是“真值有 95% 概率落进这条区间”，而是“用这套抽样方法反复造 100 条区间，约有 95 条能套住真值”。</p>
+                </div>
+              </div>
+
+              <div class="plate-telemetry mono" id="telemetry-prob-5">
+                <div class="tele-box">
+                  <span class="tele-label">INTERVALS</span>
+                  <span class="tele-val" data-field="drawn">18</span>
+                </div>
+                <div class="tele-box">
+                  <span class="tele-label">MISSES</span>
+                  <span class="tele-val crimson-text" data-field="misses">1</span>
+                </div>
+                <div class="tele-box">
+                  <span class="tele-label">COVERAGE</span>
+                  <span class="tele-val klein-text" data-field="rate">94.4%</span>
+                </div>
+              </div>
+
+              <details class="def-drawer">
+                <summary class="mono"><span>DEF. 数学注脚</span><i>+</i></summary>
+                <p>对正态总体抽样，x̄ ± 1.96·σ/√n 构成 95% 置信区间。增大样本量 n 会以 1/√n 缩短区间宽度，但长期覆盖率恒为 95%。</p>
+              </details>
+
+              <div class="plate-presets mono">
+                <button type="button" id="btn-ci-draw" class="btn-inline-klein">DRAW +25 SAMPLES</button>
+                <button type="button" id="btn-ci-wide">n = 10 (WIDE)</button>
+                <button type="button" id="btn-ci-narrow">n = 64 (TIGHT)</button>
+              </div>
+            </div>
+            <div class="plate-canvas-wrap">
+              <canvas class="la-canvas" id="canvas-prob-5"></canvas>
+              <div class="canvas-caption mono">CLICK CANVAS TO SAMPLE · BLUE = HITS μ · RED = MISS</div>
+            </div>
+          </article>
+
+          <!-- PLATE 06: MONTE CARLO PI -->
+          <article class="plate" data-plate="06" id="plate-el-6">
+            <div class="plate-editorial">
+              <div>
+                <div class="plate-meta mono">
+                  <span class="plate-num">PLATE 06</span>
+                  <span>MONTE CARLO GEOMETRY</span>
+                </div>
+                <h2 class="plate-title serif">
+                  以随机丈量圆周<br /><em>Monte Carlo π</em>
+                </h2>
+              </div>
+
+              <div class="calibration-card" id="calib-card-6">
+                <div class="calib-head mono">
+                  <span class="calib-tag">CALIBRATION 06</span>
+                  <span class="calib-state" data-calib-state>AWAITING</span>
+                </div>
+                <p class="calib-prompt">
+                  向单位正方形内均匀撒入至少 <strong>1,200 颗随机飞镖</strong>，看落在四分之一圆内的克莱因蓝点占比如何从纯粹随机中结晶出 <strong>π ≈ 3.1416</strong>。
+                </p>
+                <div class="calib-epiphany" data-calib-epiphany>
+                  <span class="mono klein-text">EPIPHANY · 用概率计算确定性</span>
+                  <p>这是现代计算统计（MCMC、贝叶斯采样与风险模拟）的起点：当解析积分算不出面积时，就让随机数去丈量世界。</p>
+                </div>
+              </div>
+
+              <div class="plate-telemetry mono" id="telemetry-prob-6">
+                <div class="tele-box">
+                  <span class="tele-label">DARTS (N)</span>
+                  <span class="tele-val" data-field="total">60</span>
+                </div>
+                <div class="tele-box">
+                  <span class="tele-label">ESTIMATE π̂</span>
+                  <span class="tele-val klein-text" data-field="pi">3.1333</span>
+                </div>
+                <div class="tele-box">
+                  <span class="tele-label">|π̂ − π|</span>
+                  <span class="tele-val" data-field="err">0.0083</span>
+                </div>
+              </div>
+
+              <details class="def-drawer">
+                <summary class="mono"><span>DEF. 数学注脚</span><i>+</i></summary>
+                <p>单位正方形面积为 1，内切四分之一圆面积为 π/4。均匀投点落入圆内的概率即 π/4，故 4·Nᵢₙ/N 依大数定律收敛于 π。</p>
+              </details>
+
+              <div class="plate-presets mono">
+                <button type="button" id="btn-mc-200">+200 DARTS</button>
+                <button type="button" id="btn-mc-1000" class="btn-inline-klein">+1000 DARTS</button>
+                <button type="button" id="btn-mc-reset">RESET</button>
+              </div>
+            </div>
+            <div class="plate-canvas-wrap">
+              <canvas class="la-canvas" id="canvas-prob-6"></canvas>
+              <div class="canvas-caption mono">CLICK CANVAS TO DROP DARTS · QUARTER-CIRCLE AREA = π/4</div>
+            </div>
+          </article>
+        </div>
+
+        <!-- Horizontal Museum Rail Progress -->
+        <div class="gallery-rail">
+          <div class="rail-track"><div id="gallery-rail-fill" class="rail-fill"></div></div>
+          <div class="rail-footer">
+            <div class="rail-labels mono">
+              <button type="button" class="rail-btn" data-rail-jump="0">01 LLN</button>
+              <button type="button" class="rail-btn" data-rail-jump="1">02 CLT</button>
+              <button type="button" class="rail-btn" data-rail-jump="2">03 BAYES</button>
+              <button type="button" class="rail-btn" data-rail-jump="3">04 OLS</button>
+              <button type="button" class="rail-btn" data-rail-jump="4">05 95% CI</button>
+              <button type="button" class="rail-btn" data-rail-jump="5">06 MONTE CARLO</button>
+            </div>
+            <div class="rail-stepper mono" aria-label="Plate Navigation">
+              <button type="button" class="rail-step-btn" id="rail-prev" aria-label="Previous Plate">←</button>
+              <button type="button" class="rail-step-btn" id="rail-next" aria-label="Next Plate">→</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         ACT IV · VERTICAL RESOLUTION: DISTRIBUTION CALIPER LAB
+         ========================================================= -->
+    <section id="sandbox" class="sandbox">
+      <div class="sandbox-inner">
+        <div class="sandbox-header">
+          <div>
+            <span class="mono label-klein">04 / INTERACTIVE STATISTICS LABORATORY</span>
+            <h2 class="sandbox-title serif">Distribution Lab · <em>分布卡尺实验台</em></h2>
+          </div>
+          <p class="sandbox-sub">
+            应用统计学四大经典分布齐聚于此。<strong>直接在画布上拖动两根克莱因蓝竖直卡尺 <span class="mono">[a, b]</span></strong>，实时积分测量任意区间的概率面积 <span class="mono">P(a ≤ X ≤ b)</span>。
+          </p>
+        </div>
+
+        <div class="sandbox-grid">
+          <div class="sandbox-stage">
+            <canvas id="prob-lab-canvas" class="la-canvas"></canvas>
+            <div class="sandbox-overlay-badge mono">
+              <span id="lab-dist-badge">Normal N(μ, σ²)</span>
+              <span>·</span>
+              <span>DRAG BLUE CALIPERS [a, b]</span>
+            </div>
+          </div>
+
+          <aside class="sandbox-deck">
+            <div class="deck-section">
+              <div class="deck-label mono">DISTRIBUTION FAMILY</div>
+              <div class="dist-grid mono">
+                <button type="button" data-dist="normal" class="is-active">NORMAL N(μ,σ²)</button>
+                <button type="button" data-dist="student">STUDENT-t (ν)</button>
+                <button type="button" data-dist="chisq">CHI-SQUARE χ²</button>
+                <button type="button" data-dist="exp">EXPONENTIAL</button>
+              </div>
+            </div>
+
+            <div class="deck-section">
+              <div class="prob-slider-box mono">
+                <div class="prob-slider-head">
+                  <span id="lab-p1-label">MEAN μ</span>
+                  <span id="lab-p1-val" class="klein-text">0.00</span>
+                </div>
+                <input id="lab-p1" type="range" min="-2.2" max="2.2" step="0.1" value="0" />
+              </div>
+              <div class="prob-slider-box mono" id="lab-p2-wrap" style="margin-top:8px;">
+                <div class="prob-slider-head">
+                  <span id="lab-p2-label">STD DEV σ</span>
+                  <span id="lab-p2-val" class="klein-text">1.00</span>
+                </div>
+                <input id="lab-p2" type="range" min="0.4" max="2.2" step="0.05" value="1" />
+              </div>
+            </div>
+
+            <div class="deck-section">
+              <div class="deck-label mono">DISPLAY MODE &amp; EMPIRICAL RULE</div>
+              <div class="toggle-row mono">
+                <label><input id="toggle-lab-cdf" type="checkbox" /> Show CDF F(x)</label>
+                <label><input id="toggle-lab-sigma" type="checkbox" checked /> ±1σ / ±2σ Guides</label>
+              </div>
+            </div>
+
+            <div class="deck-telemetry mono">
+              <div><span>P(a ≤ X ≤ b)</span><strong id="lab-prob" class="klein-text">68.27%</strong></div>
+              <div><span>INTERVAL [a, b]</span><strong id="lab-interval">[-1.00, +1.00]</strong></div>
+              <div><span>MEAN E[X]</span><strong id="lab-mean">0.00</strong></div>
+              <div><span>STD DEV SD[X]</span><strong id="lab-sd">1.00</strong></div>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         ACT V · DARK CONTRAST PAVILION: BROWNIAN & MARKOV EQUILIBRIUM
+         ========================================================= -->
+    <section id="markov" class="fourier-pavilion">
+      <div class="fourier-inner">
+        <div class="fourier-header">
+          <div>
+            <span class="mono label-klein-bright">05 / STOCHASTIC PROCESSES · DIFFUSION &amp; EQUILIBRIUM</span>
+            <h2 class="fourier-title serif">
+              漫步与稳态 · <em>Brownian &amp; Markov</em>
+            </h2>
+          </div>
+          <p class="fourier-sub">
+            随机过程连接了概率论与整个物理、金融与线性代数世界。点击右侧暗室释放<strong>二维布朗运动粒子群</strong>观察高斯扩散，或切换至<strong>马尔可夫链</strong>看概率流收敛于转移矩阵的稳态特征向量 <span class="mono">πP = π</span>。
+          </p>
+        </div>
+
+        <div class="fourier-grid">
+          <aside class="fourier-deck">
+            <div class="deck-section">
+              <div class="deck-label mono">STOCHASTIC PROCESS MODE</div>
+              <div class="markov-mode-grid mono">
+                <button type="button" data-stoch-mode="brownian" class="is-active">BROWNIAN WALK</button>
+                <button type="button" data-stoch-mode="markov">MARKOV CHAIN</button>
+              </div>
+            </div>
+
+            <div class="deck-section" id="markov-presets-wrap" style="display:none;">
+              <div class="deck-label mono">TRANSITION MATRIX P</div>
+              <div class="fourier-presets mono">
+                <button type="button" data-markov-preset="attractor" class="is-active">STATE A ATTRACTOR</button>
+                <button type="button" data-markov-preset="balanced">SYMMETRIC ERGODIC</button>
+                <button type="button" data-markov-preset="cyclic">CYCLIC DRIFT</button>
+                <button type="button" id="btn-markov-reset">RESET TO C</button>
+              </div>
+            </div>
+
+            <div class="deck-section">
+              <div class="deck-label mono">DIFFUSION / STEP VELOCITY</div>
+              <div class="fourier-slider-row mono">
+                <input id="markov-speed" type="range" min="0.3" max="2.4" step="0.1" value="1.0" />
+                <strong id="markov-speed-val" class="klein-bright-text">1.0×</strong>
+              </div>
+            </div>
+
+            <div class="fourier-hint mono">
+              <span id="markov-live-stat">N = 260 · RMS RADIUS = 0.0px</span>
+              <p id="markov-desc">在右侧画布任意点击释放新的粒子簇；虚线圆为理论扩散半径 √(2Dt)，白色轨迹追踪单个随机漫步粒子。</p>
+              <button id="btn-stoch-reset" type="button" class="btn-top mono" style="margin-top:12px;width:100%;">RESET STOCHASTIC FIELD</button>
+            </div>
+          </aside>
+
+          <div class="fourier-stage">
+            <canvas id="markov-canvas" class="fourier-canvas"></canvas>
+            <div class="fourier-badge mono" id="markov-badge">CLICK TO SEED BROWNIAN CLUSTER · √(2Dt) HALO</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         COLOPHON FOOTER
+         ========================================================= -->
+    <footer class="colophon">
+      <div class="colophon-inner">
+        <div class="colophon-top">
+          <div>
+            <p class="mono label-klein">MATH // GALLERY · MATHEMATICAL MONOGRAPH</p>
+            <h2 class="serif colophon-title">
+              穿过偶然的迷雾，<br /><em>看见世界最稳固的规律。</em>
+            </h2>
+          </div>
+          <button type="button" class="btn-top mono" data-scroll-to="#hero">
+            BACK TO TOP ↑
+          </button>
+        </div>
+        <div class="colophon-volumes mono">
+          <a href="./index.html" class="vol-item">
+            <span>HUB</span>
+            <strong>GALLERY LOBBY</strong>
+            <em>ALL EXHIBITIONS →</em>
+          </a>
+          <a href="./linear.html" class="vol-item">
+            <span>VOL. 01</span>
+            <strong>LINEAR ALGEBRA</strong>
+            <em>VISIT EXHIBITION →</em>
+          </a>
+          <a href="./analysis.html" class="vol-item">
+            <span>VOL. 02</span>
+            <strong>MATHEMATICAL ANALYSIS</strong>
+            <em>VISIT EXHIBITION →</em>
+          </a>
+          <a href="./probability.html" class="vol-item active">
+            <span>VOL. 03</span>
+            <strong>STOCHASTIC ORDER</strong>
+            <em>NOW EXHIBITING</em>
+          </a>
+        </div>
+        <div class="colophon-bottom mono">
+          <span>MATH // GALLERY — ZERO-DEPENDENCY VANILLA ES MODULES · WEBGL + CANVAS 2D</span>
+          <span>IKB #002FA7 · APPLIED STATISTICS &amp; PROBABILITY INTUITION</span>
+        </div>
+      </div>
+    </footer>
+  </main>
+
+  <script type="module" src="./src/probabilityApp.js"></script>
+</body>
+</html>

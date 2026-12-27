@@ -1,0 +1,108 @@
+/* ==========================================================================
+   MATH // GALLERY · VOL. 03 STOCHASTIC ORDER — Addendum Stylesheet
+   Layers cleanly onto styles/gallery.css · Strict Alabaster / Obsidian / Klein
+   ========================================================================== */
+
+.prob-page #prob-hero-canvas {
+  width: min(700px, 86vw);
+  height: min(680px, 78vh);
+  height: min(680px, 78dvh);
+  display: block;
+}
+
+.prob-page .curtain-menu {
+  overflow-y: auto;
+  opacity: 0;
+  visibility: hidden;
+  transition: transform 0.72s cubic-bezier(0.76, 0, 0.24, 1), opacity 0.35s ease, visibility 0s linear 0.72s;
+}
+
+.prob-page .curtain-menu.is-open {
+  opacity: 1;
+  visibility: visible;
+  transition: transform 0.72s cubic-bezier(0.76, 0, 0.24, 1), opacity 0.35s ease, visibility 0s linear 0s;
+}
+
+.prob-slider-box {
+  padding: 10px 12px;
+  border: 1px solid var(--line-light);
+  background: rgba(243, 244, 246, 0.72);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.prob-slider-head {
+  display: flex;
+  justify-content: space-between;
+  font-size: 9.5px;
+  letter-spacing: 0.12em;
+  color: var(--ink-muted);
+}
+
+.prob-slider-box input[type="range"] {
+  width: 100%;
+  accent-color: var(--klein);
+  cursor: pointer;
+}
+
+.dist-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px;
+}
+
+.dist-grid button {
+  padding: 9px 8px;
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  border: 1px solid var(--line-light);
+  background: #ffffff;
+  color: var(--ink);
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.dist-grid button:hover,
+.dist-grid button.is-active {
+  border-color: var(--klein);
+  background: var(--klein);
+  color: #ffffff;
+}
+
+.markov-mode-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.markov-mode-grid button {
+  padding: 10px 8px;
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  border: 1px solid var(--line-dark);
+  background: transparent;
+  color: var(--ink-light);
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.markov-mode-grid button:hover,
+.markov-mode-grid button.is-active {
+  border-color: var(--klein-bright);
+  background: var(--klein);
+  color: #ffffff;
+}
+
+.fourier-presets button.is-active {
+  border-color: var(--klein-bright);
+  background: var(--klein);
+  color: #ffffff;
+}
+
+@media (max-width: 767px) {
+  .prob-page #prob-hero-canvas {
+    width: min(390px, 90vw);
+    height: min(360px, 46dvh);
+  }
+}
