@@ -4,10 +4,10 @@
 
 ## 常设展馆
 
-- **总览大厅 (`index.html`)**：全站策展入口，WebGL 3D 全息雕塑 + 动态地形等高线 + 常设展馆蓝图总览。
-- **VOL. 01 · 线性代数 (`linear.html`)**：6 块可触摸几何展板（张成空间、矩阵变换、行列式面积缩放/翻转、特征向量不动轴、非交换组合、WebGL 3D 晶格降维坍缩）+ Transform Lab 自由实验台。
-- **VOL. 02 · 傅里叶圆周之舞 (`linear.html#fourier`)**：深曜石暗馆，支持鼠标 / 触控 / Apple Pencil 自由手绘并实时计算离散傅里叶变换（DFT）旋转圆轮重构。
-- **VOL. 03 · 微积分的流动本质 (`calculus.html`)**：10 块严格 1:1 书面理论 × 现实工程双镜展板 + Flux Lab 双滤镜实验台 + Phase Flow 微分方程流场馆。
+- **总览大厅 (`index.html`)**：全站策展入口，WebGL 4D 超立方体全息雕塑 + 动态地形等高线 + 常设展馆蓝图总览。
+- **VOL. 01 · 线性代数的几何本质 (`linear.html`)**：6 块可触摸几何展板（张成空间、矩阵变换、行列式面积缩放/翻转、特征向量不动轴、非交换组合、WebGL 3D 晶格降维坍缩）+ Transform Lab 自由实验台。
+- **VOL. 02 · 分析之境 · Mathematical Analysis (`analysis.html`)**：合并微积分与调和分析——10 块严格 1:1 书面理论 × 现实工程双镜展板 + Flux Lab 双滤镜实验台 + Phase Flow 微分方程流场馆 + 傅里叶圆周之舞（实时 DFT 手绘与 Apple Pencil 支持）。
+- **VOL. 03 · 概率与拓扑流形**：筹备中。
 
 ## 核心特性
 

@@ -4,7 +4,6 @@ import { HologramHero } from './hologramHero.js';
 import { LinearAlgebraCanvas } from './linearAlgebraCanvas.js';
 import { SoundEngine } from './soundEngine.js';
 import { Lattice3DCanvas } from './lattice3D.js';
-import { FourierCanvas } from './fourierCanvas.js';
 import { getGalleryLayoutMode, isCoarsePointer, onStableResize } from './viewportUtils.js';
 
 // =========================================================================
@@ -491,35 +490,6 @@ document.getElementById('lab-image-upload')?.addEventListener('change', (e) => {
 });
 
 // =========================================================================
-// 5.5 VOL. 02 · Fourier Epicycles Pavilion
-// =========================================================================
-const fourierNVal = document.getElementById('fourier-n-val');
-const fourierSpeedVal = document.getElementById('fourier-speed-val');
-const fourierCanvas = new FourierCanvas(document.getElementById('fourier-canvas'), {
-  onChange: ({ harmonics }) => {
-    if (fourierNVal) fourierNVal.textContent = `N = ${harmonics}`;
-  },
-});
-
-document.getElementById('fourier-n')?.addEventListener('input', (e) => {
-  const n = parseInt(e.target.value, 10);
-  fourierCanvas.setHarmonics(n);
-});
-
-document.getElementById('fourier-speed')?.addEventListener('input', (e) => {
-  const s = parseFloat(e.target.value);
-  fourierCanvas.setSpeed(s);
-  if (fourierSpeedVal) fourierSpeedVal.textContent = `${s.toFixed(1)}×`;
-});
-
-document.querySelectorAll('[data-fourier-preset]').forEach((btn) => {
-  btn.addEventListener('click', () => {
-    soundEngine.playUIClick(600);
-    fourierCanvas.loadPreset(btn.getAttribute('data-fourier-preset'));
-  });
-});
-
-// =========================================================================
 // 6. Scroll Choreography (Vertical ↓ → Horizontal → → Vertical ↓) + Main Loop
 //    Zero forced layout reads inside rAF — all metrics cached on resize!
 // =========================================================================
@@ -536,7 +506,6 @@ const galleryTrack = document.getElementById('gallery-track');
 const galleryRailFill = document.getElementById('gallery-rail-fill');
 const galleryIndicator = document.getElementById('gallery-plate-indicator');
 const sandboxEl = document.getElementById('sandbox');
-const fourierEl = document.getElementById('fourier');
 const colophonEl = document.querySelector('.colophon');
 const plateEls = Array.from(document.querySelectorAll('#gallery-track .plate'));
 const railPrevBtn = document.getElementById('rail-prev');
@@ -551,7 +520,6 @@ const metrics = {
   runwayScrollable: 1,
   maxTranslate: 0,
   sandTop: 0,
-  fourierTop: 0,
   colTop: 0,
   plateTops: [],
 };
@@ -624,7 +592,6 @@ function cacheLayoutMetrics() {
   metrics.runwayScrollable = Math.max(1, galleryRunway.offsetHeight - metrics.winH);
   metrics.maxTranslate = Math.max(0, galleryTrack.scrollWidth - metrics.winW + 48);
   metrics.sandTop = sandboxEl.offsetTop - 120;
-  metrics.fourierTop = fourierEl.offsetTop - 100;
   metrics.colTop = colophonEl.offsetTop - 90;
   const baseScroll = window.scrollY || 0;
   metrics.plateTops = plateEls.map((el) => el.getBoundingClientRect().top + baseScroll);
@@ -707,7 +674,7 @@ scrollEngine.onUpdate(({ scrollY, velocity, progress, dt }) => {
   }
 
   // 4. Active Section & Dark/Light Header Contrast Adaptation
-  const isDarkBand = (scrollY >= metrics.manTop && scrollY < metrics.runwayTop - 40) || scrollY >= metrics.fourierTop;
+  const isDarkBand = (scrollY >= metrics.manTop && scrollY < metrics.runwayTop - 40) || scrollY >= metrics.colTop;
   if (isDarkBand !== lastIsDark) {
     hudHeader.classList.toggle('is-dark', isDarkBand);
     lastIsDark = isDarkBand;
@@ -723,11 +690,8 @@ scrollEngine.onUpdate(({ scrollY, velocity, progress, dt }) => {
   } else if (scrollY < metrics.sandTop) {
     nextSection = `03 / EXHIBITION (0${plateIdx})`;
     nextAxis = metrics.mode === 'pinned' ? 'AXIS: X →' : metrics.mode === 'snap' ? 'AXIS: X ↔' : 'AXIS: Y ↓';
-  } else if (scrollY < metrics.fourierTop) {
-    nextSection = '04 / TRANSFORM LAB';
-    nextAxis = 'AXIS: Y ↓';
   } else {
-    nextSection = '05 / VOL. 02 FOURIER';
+    nextSection = '04 / TRANSFORM LAB';
     nextAxis = 'AXIS: Y ↓';
   }
 
@@ -752,9 +716,6 @@ scrollEngine.onUpdate(({ scrollY, velocity, progress, dt }) => {
       : scrollY >= metrics.runwayTop - metrics.winH && scrollY <= metrics.sandTop + metrics.winH;
   if (latticeVisible) {
     lattice3D.render(dt);
-  }
-  if (scrollY >= metrics.fourierTop - metrics.winH * 1.2) {
-    fourierCanvas.render(dt);
   }
 
   if (labAnimating) {

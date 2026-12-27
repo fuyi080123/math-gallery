@@ -14,9 +14,9 @@ description: MATH // GALLERY 项目灵魂、架构地图、审美红线、120fps
 - **零构建依赖铁律**：纯原生 ES Modules + HTML5 Canvas 2D + 原生 WebGL / GLSL + Web Audio API + 原生 CSS3。除非用户明确要求，严禁引入打包器、CSS 框架或重型 UI 依赖。
 - **本地运行**：`node server.mjs`（默认端口 `4173`，支持 `PORT` 环境变量；多分支并行预览时请指定不同 `PORT` 避让已占用端口）。
 - **核心文件地图**：
-  - `index.html`：`MATH // GALLERY` 总览大厅（开场快门幕布 → 全息总览首屏 → 常设展馆蓝图入口 → 策展宣言 → 页脚）
-  - `linear.html`：VOL. 01 线性代数（6 块交互展板 + Transform Lab）与 VOL. 02 傅里叶圆周之舞暗馆
-  - `calculus.html`：VOL. 03 微积分的流动本质（10 块 1:1 书面×现实双镜展板 + Flux Lab + Phase Flow 微分方程流场馆）
+  - `index.html`：`MATH // GALLERY` 总览大厅（开场快门幕布 → 4D 超立方体全息总览首屏 → 常设展馆蓝图入口 → 页脚）
+  - `linear.html`：VOL. 01 线性代数的几何本质（6 块交互展板 + Transform Lab 自由实验台）
+  - `analysis.html`（`calculus.html` 自动重定向至此）：VOL. 02 分析之境 · Mathematical Analysis（微积分 10 块 1:1 书面×现实双镜展板 + Flux Lab + Phase Flow 微分方程流场馆 + 傅里叶圆周之舞 DFT 暗馆）
   - `styles/gallery.css`：全站共享瑞士杂志网格排版、三档响应式（桌面/iPad/手机）与深浅对比视觉系统
   - `styles/hub.css` / `styles/calculus.css`：总览大厅与微积分展馆增量样式
   - `src/viewportUtils.js`：全端视口分档、Safari resize 防抖、WebGL 移动端 DPR 分级、触控隐形热区放大与 Apple Pencil 防掌误触工具层

@@ -99,10 +99,31 @@
 }
 
 .hall-card.is-upcoming {
-  opacity: 0.72;
+  opacity: 0.78;
   background: rgba(243, 244, 246, 0.85);
   border-style: dashed;
   cursor: default;
+}
+
+.hall-card.is-wide {
+  grid-column: 1 / -1;
+  min-height: 220px;
+  display: grid;
+  grid-template-columns: 1.35fr 0.9fr;
+  gap: clamp(20px, 3vw, 44px);
+  align-items: center;
+}
+
+.hall-wide-main {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  height: 100%;
+}
+
+.hall-wide-blueprint {
+  margin: 0;
+  height: 165px;
 }
 
 .hall-card-top {
@@ -304,6 +325,9 @@
 
 @media (max-width: 1023px) {
   .hall-grid {
+    grid-template-columns: 1fr;
+  }
+  .hall-card.is-wide {
     grid-template-columns: 1fr;
   }
 }

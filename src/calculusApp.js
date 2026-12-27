@@ -18,6 +18,7 @@ import {
 } from './calculusRealLife.js';
 import { CalculusLabCanvas } from './calculusLab.js';
 import { CalculusPhaseCanvas } from './calculusPhase.js';
+import { FourierCanvas } from './fourierCanvas.js';
 import { getGalleryLayoutMode, isCoarsePointer, onStableResize } from './viewportUtils.js';
 
 // =========================================================================
@@ -549,6 +550,34 @@ document.getElementById('btn-phase-reset')?.addEventListener('click', () => {
 });
 
 // =========================================================================
+// 6.5 ACT VI · Harmonic Analysis Finale: Fourier Epicycles Pavilion
+// =========================================================================
+const fourierNVal = document.getElementById('fourier-n-val');
+const fourierSpeedVal = document.getElementById('fourier-speed-val');
+const fourierCanvas = new FourierCanvas(document.getElementById('fourier-canvas'), {
+  onChange: ({ harmonics }) => {
+    if (fourierNVal) fourierNVal.textContent = `N = ${harmonics}`;
+  },
+});
+
+document.getElementById('fourier-n')?.addEventListener('input', (e) => {
+  const n = parseInt(e.target.value, 10);
+  fourierCanvas.setHarmonics(n);
+});
+
+document.getElementById('fourier-speed')?.addEventListener('input', (e) => {
+  const s = parseFloat(e.target.value);
+  fourierCanvas.setSpeed(s);
+  if (fourierSpeedVal) fourierSpeedVal.textContent = `${s.toFixed(1)}×`;
+});
+
+document.querySelectorAll('[data-fourier-preset]').forEach((btn) => {
+  btn.addEventListener('click', () => {
+    fourierCanvas.loadPreset(btn.getAttribute('data-fourier-preset'));
+  });
+});
+
+// =========================================================================
 // 7. Scroll Choreography (Vertical ↓ → Horizontal → → Vertical ↓)
 //    Zero forced layout reads inside rAF — all metrics cached on resize!
 // =========================================================================
@@ -566,6 +595,7 @@ const galleryRailFill = document.getElementById('gallery-rail-fill');
 const galleryIndicator = document.getElementById('gallery-plate-indicator');
 const sandboxEl = document.getElementById('sandbox');
 const phaseEl = document.getElementById('phase-flow');
+const fourierEl = document.getElementById('fourier');
 const plateEls = Array.from(document.querySelectorAll('#gallery-track .plate'));
 const railPrevBtn = document.getElementById('rail-prev');
 const railNextBtn = document.getElementById('rail-next');
@@ -593,6 +623,7 @@ const metrics = {
   maxTranslate: 0,
   sandTop: 0,
   phaseTop: 0,
+  fourierTop: 0,
   plateTops: [],
 };
 
@@ -654,6 +685,7 @@ function cacheLayoutMetrics() {
   metrics.maxTranslate = Math.max(0, galleryTrack.scrollWidth - metrics.winW + 48);
   metrics.sandTop = sandboxEl.offsetTop - 120;
   metrics.phaseTop = phaseEl.offsetTop - 100;
+  metrics.fourierTop = (fourierEl?.offsetTop ?? metrics.phaseTop + 900) - 100;
   const baseScroll = window.scrollY || 0;
   metrics.plateTops = plateEls.map((el) => el.getBoundingClientRect().top + baseScroll);
   if (metrics.mode === 'snap') updateSnapFromTrack();
@@ -661,13 +693,23 @@ function cacheLayoutMetrics() {
     plateCanvases.forEach((c) => c.resize());
     fluxLab?.resize();
     phaseCanvas?.resize();
+    fourierCanvas?.resize();
   }
   scrollEngine.updateBounds();
 }
 
 cacheLayoutMetrics();
 onStableResize(cacheLayoutMetrics);
-window.addEventListener('load', cacheLayoutMetrics, { passive: true });
+window.addEventListener(
+  'load',
+  () => {
+    cacheLayoutMetrics();
+    if (window.location.hash && document.querySelector(window.location.hash)) {
+      setTimeout(() => scrollEngine.scrollTo(window.location.hash), 80);
+    }
+  },
+  { passive: true }
+);
 
 // Clickable bottom rail chapter shortcuts (jump straight to any 1:1 concept pair!)
 document.querySelectorAll('[data-rail-jump]').forEach((btn) => {
@@ -755,8 +797,11 @@ scrollEngine.onUpdate(({ scrollY, velocity, progress, dt }) => {
   } else if (scrollY < metrics.phaseTop) {
     nextSection = '04 / FLUX LAB';
     nextAxis = 'AXIS: Y ↓';
-  } else {
+  } else if (scrollY < metrics.fourierTop) {
     nextSection = '05 / PHASE FLOW';
+    nextAxis = 'AXIS: Y ↓';
+  } else {
+    nextSection = '06 / FOURIER HARMONICS';
     nextAxis = 'AXIS: Y ↓';
   }
 
@@ -774,8 +819,11 @@ scrollEngine.onUpdate(({ scrollY, velocity, progress, dt }) => {
   if (scrollY < metrics.winH * 1.25) {
     calculusHero.render(dt);
   }
-  if (scrollY >= metrics.phaseTop - metrics.winH * 1.1) {
+  if (scrollY >= metrics.phaseTop - metrics.winH * 1.1 && scrollY <= metrics.fourierTop + metrics.winH * 0.4) {
     phaseCanvas.render(dt);
+  }
+  if (scrollY >= metrics.fourierTop - metrics.winH * 1.1) {
+    fourierCanvas.render(dt);
   }
 
   if (labSweeping) {

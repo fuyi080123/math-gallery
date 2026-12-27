@@ -36,8 +36,7 @@
       <nav class="hud-vols mono" aria-label="Exhibition Volumes">
         <a href="./index.html" class="hud-vol-link">HALL</a>
         <a href="./linear.html" class="hud-vol-link is-active">01 LINEAR</a>
-        <a href="./linear.html#fourier" class="hud-vol-link" data-scroll-to="#fourier">02 FOURIER</a>
-        <a href="./calculus.html" class="hud-vol-link">03 CALCULUS</a>
+        <a href="./analysis.html" class="hud-vol-link">02 ANALYSIS</a>
       </nav>
     </div>
 
@@ -84,15 +83,14 @@
         <div class="curtain-vol-switch mono">
           <a href="./index.html" class="curtain-vol-link">HALL · 总览大厅</a>
           <a href="./linear.html" class="curtain-vol-link is-current">VOL. 01 · LINEAR ALGEBRA</a>
-          <a href="./calculus.html" class="curtain-vol-link">VOL. 03 · CALCULUS &amp; FLOW</a>
+          <a href="./analysis.html" class="curtain-vol-link">VOL. 02 · MATHEMATICAL ANALYSIS</a>
         </div>
         <ul class="curtain-links">
           <li><button type="button" data-scroll-to="#hero"><span class="mono">01</span><span class="serif">Overture · 全息序章</span></button></li>
           <li><button type="button" data-scroll-to="#manifesto"><span class="mono">02</span><span class="serif">Manifesto · 几何宣言</span></button></li>
           <li><button type="button" data-scroll-to="#gallery-runway"><span class="mono">03</span><span class="serif">Exhibition → 横向展厅</span></button></li>
           <li><button type="button" data-scroll-to="#sandbox"><span class="mono">04</span><span class="serif">Transform Lab · 自由实验室</span></button></li>
-          <li><button type="button" data-scroll-to="#fourier"><span class="mono">05</span><span class="serif">Vol. 02 · 傅里叶圆周之舞</span></button></li>
-          <li><a href="./calculus.html" style="display:flex;align-items:baseline;gap:24px;padding:22px 0;color:var(--klein-bright);text-decoration:none;"><span class="mono" style="font-size:12px;">06</span><span class="serif" style="font-size:clamp(1.8rem,3.6vw,3.2rem);font-weight:400;">Vol. 03 · 微积分的流动本质 →</span></a></li>
+          <li><a href="./analysis.html" class="curtain-link-anchor"><span class="mono">VOL.02</span><span class="serif">分析之境 · Mathematical Analysis →</span></a></li>
         </ul>
       </div>
       <div class="curtain-col-right mono">
@@ -722,65 +720,6 @@
     </section>
 
     <!-- =========================================================
-         VOL. 02 · FOURIER EPICYCLES PAVILION (DARK CONTRAST BAND)
-         ========================================================= -->
-    <section id="fourier" class="fourier-pavilion">
-      <div class="fourier-inner">
-        <div class="fourier-header">
-          <div>
-            <span class="mono label-klein-bright">VOL. 02 · NOW EXHIBITING / FOURIER HARMONICS</span>
-            <h2 class="fourier-title serif">
-              圆周之舞 · <em>Fourier Epicycles</em>
-            </h2>
-          </div>
-          <p class="fourier-sub">
-            任何封闭曲线——哪怕是你随手画下的签名——本质上都是无数个匀速圆周运动的叠加。<strong>直接在右侧黑色画布上画一笔</strong>，松手见证精密圆轮如何重构你的笔迹。
-          </p>
-        </div>
-
-        <div class="fourier-grid">
-          <aside class="fourier-deck">
-            <div class="deck-section">
-              <div class="deck-label mono">HARMONIC CIRCLES (N)</div>
-              <div class="fourier-slider-row mono">
-                <input id="fourier-n" type="range" min="1" max="120" step="1" value="42" />
-                <strong id="fourier-n-val" class="klein-bright-text">N = 42</strong>
-              </div>
-            </div>
-
-            <div class="deck-section">
-              <div class="deck-label mono">ROTATION VELOCITY</div>
-              <div class="fourier-slider-row mono">
-                <input id="fourier-speed" type="range" min="0.2" max="2.5" step="0.1" value="1.0" />
-                <strong id="fourier-speed-val">1.0×</strong>
-              </div>
-            </div>
-
-            <div class="deck-section">
-              <div class="deck-label mono">CURATED CURVES</div>
-              <div class="fourier-presets mono">
-                <button type="button" data-fourier-preset="trefoil">TREFOIL KNOT</button>
-                <button type="button" data-fourier-preset="star">PENTAGRAM</button>
-                <button type="button" data-fourier-preset="infinity">LEMNISCATE ∞</button>
-                <button type="button" data-fourier-preset="monogram">EIGEN "E"</button>
-              </div>
-            </div>
-
-            <div class="fourier-hint mono">
-              <span>FREEHAND MODE ACTIVE</span>
-              <p>在右侧画布按住鼠标左键（或手指）自由画任意一笔，松开瞬间实时计算离散傅里叶变换（DFT）。</p>
-            </div>
-          </aside>
-
-          <div class="fourier-stage">
-            <canvas id="fourier-canvas" class="fourier-canvas"></canvas>
-            <div class="fourier-badge mono">DRAW ANY CURVE HERE · REAL-TIME DFT</div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- =========================================================
          COLOPHON FOOTER
          ========================================================= -->
     <footer class="colophon">
@@ -807,16 +746,16 @@
             <strong>LINEAR ALGEBRA</strong>
             <em>NOW EXHIBITING</em>
           </a>
-          <a href="./linear.html#fourier" class="vol-item active" data-scroll-to="#fourier">
+          <a href="./analysis.html" class="vol-item">
             <span>VOL. 02</span>
-            <strong>FOURIER HARMONICS</strong>
-            <em>NOW EXHIBITING</em>
-          </a>
-          <a href="./calculus.html" class="vol-item">
-            <span>VOL. 03</span>
-            <strong>CALCULUS &amp; FLOW</strong>
+            <strong>MATHEMATICAL ANALYSIS</strong>
             <em>VISIT EXHIBITION →</em>
           </a>
+          <div class="vol-item">
+            <span>VOL. 03</span>
+            <strong>PROBABILITY &amp; TOPOLOGY</strong>
+            <em>UPCOMING</em>
+          </div>
         </div>
         <div class="colophon-bottom mono">
           <span>BUILT FOR MATHEMATICAL INTUITION</span>
