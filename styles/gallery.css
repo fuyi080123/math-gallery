@@ -2159,7 +2159,15 @@ a.vol-item {
     grid-template-columns: 1fr 1fr;
   }
 
-  /* Release giant pinned runway on portrait tablets & phones */
+  .sandbox-stage,
+  .fourier-stage {
+    min-height: clamp(320px, 46dvh, 460px);
+    height: clamp(320px, 46dvh, 460px);
+  }
+}
+
+/* Release giant pinned runway ONLY on phones (< 768px) & touch portrait tablets (768..1023px coarse pointer) */
+@media (max-width: 767px), (min-width: 768px) and (max-width: 1023px) and (pointer: coarse) {
   .gallery-runway {
     height: auto !important;
   }
@@ -2177,16 +2185,21 @@ a.vol-item {
     top: calc(var(--header-h) + var(--safe-top));
     z-index: 35;
   }
+}
 
-  .sandbox-stage,
-  .fourier-stage {
-    min-height: clamp(320px, 46dvh, 460px);
-    height: clamp(320px, 46dvh, 460px);
+/* Narrow Desktop Mouse Windows (768px – 1023px, fine pointer): KEEP Pinned Wheel-to-Horizontal Corridor! */
+@media (min-width: 768px) and (max-width: 1023px) and (pointer: fine) {
+  .hud-telemetry {
+    display: none;
+  }
+  .plate {
+    flex: 0 0 min(92vw, 940px);
+    grid-template-columns: 0.78fr 1.22fr;
   }
 }
 
-/* Tier 2 · iPad Portrait (768px – 1023px): Canvas-First Native Horizontal Scroll-Snap */
-@media (min-width: 768px) and (max-width: 1023px) {
+/* Tier 2 · iPad Portrait (768px – 1023px, touch only): Canvas-First Native Horizontal Scroll-Snap */
+@media (min-width: 768px) and (max-width: 1023px) and (pointer: coarse) {
   .hud-telemetry {
     display: none;
   }

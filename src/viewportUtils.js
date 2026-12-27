@@ -21,15 +21,15 @@ export function isPhoneViewport() {
 
 /**
  * Three-tier Exhibition Gallery Layout Mode:
- * - 'pinned'   (>= 1024px): Desktop & iPad Landscape pinned horizontal corridor
- * - 'snap'     (768..1023px): iPad Portrait native horizontal scroll-snap carousel
+ * - 'pinned'   (>= 1024px, OR 768..1023px with mouse/trackpad): Pinned vertical-wheel -> horizontal corridor
+ * - 'snap'     (768..1023px on coarse-pointer touch tablets only): iPad Portrait native horizontal scroll-snap
  * - 'vertical' (< 768px): Phone vertical architectural monograph flow
  */
 export function getGalleryLayoutMode() {
   const w = window.innerWidth;
-  if (w >= 1024) return 'pinned';
-  if (w >= 768) return 'snap';
-  return 'vertical';
+  if (w < 768) return 'vertical';
+  if (w < 1024 && isCoarsePointer()) return 'snap';
+  return 'pinned';
 }
 
 /**

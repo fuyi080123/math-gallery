@@ -208,7 +208,7 @@ a.vol-item:hover {
   transition: transform 0.72s cubic-bezier(0.76, 0, 0.24, 1), opacity 0.35s ease, visibility 0s linear 0s;
 }
 
-@media (max-width: 1023px) {
+@media (max-width: 767px), (min-width: 768px) and (max-width: 1023px) and (pointer: coarse) {
   .calculus-page .gallery-runway {
     height: auto !important;
   }

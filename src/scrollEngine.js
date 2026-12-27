@@ -20,6 +20,7 @@ export class DampedScrollEngine {
     this.lastAppliedY = this.current;
     this.isLocked = false;
     this.programmaticScroll = false;
+    this.touchActive = false;
     this.rafId = null;
 
     this.updateBounds();
@@ -69,6 +70,7 @@ export class DampedScrollEngine {
       'touchstart',
       () => {
         this.programmaticScroll = false;
+        this.touchActive = true;
       },
       { passive: true }
     );
@@ -76,6 +78,7 @@ export class DampedScrollEngine {
     window.addEventListener(
       'wheel',
       (e) => {
+        this.touchActive = false;
         if (this.isLocked) {
           e.preventDefault();
           return;
@@ -106,7 +109,7 @@ export class DampedScrollEngine {
       'scroll',
       () => {
         const nativeY = window.scrollY || 0;
-        if ((isCoarsePointer() && !this.programmaticScroll) || Math.abs(nativeY - this.lastAppliedY) > 3) {
+        if ((isCoarsePointer() && this.touchActive && !this.programmaticScroll) || Math.abs(nativeY - this.lastAppliedY) > 3) {
           this.current = nativeY;
           this.target = nativeY;
           this.lastAppliedY = nativeY;
@@ -142,7 +145,7 @@ export class DampedScrollEngine {
     this.lastTime = now;
 
     const prev = this.current;
-    const useNativeTouch = isCoarsePointer() && !this.programmaticScroll;
+    const useNativeTouch = (isCoarsePointer() && this.touchActive) && !this.programmaticScroll;
 
     if (useNativeTouch) {
       const nativeY = window.scrollY || 0;
