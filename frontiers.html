@@ -1,0 +1,932 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>MATH // GALLERY — VOL. 04 理性之巅 · Millennium Frontiers</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,600&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&family=Noto+Serif+SC:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles/gallery.css" />
+  <link rel="stylesheet" href="./styles/frontiers.css" />
+</head>
+<body class="frontiers-page">
+  <!-- Opening Museum Curtain -->
+  <div id="preloader" class="preloader" aria-hidden="true">
+    <div class="preloader-inner">
+      <div class="preloader-meta mono">
+        <span>MATH // GALLERY · VOL. 04</span>
+        <span id="preloader-zeta">ζ(½ + 14.13i) = 0</span>
+      </div>
+      <div class="preloader-counter serif" id="preloader-count">000</div>
+      <div class="preloader-bar"><span id="preloader-fill"></span></div>
+      <div class="preloader-sub mono">INITIALIZING MILLENNIUM FRONTIERS &amp; CRITICAL STRIP</div>
+    </div>
+  </div>
+
+  <!-- Global Fixed Dynamic Noise Contour Undercurrent -->
+  <canvas id="contour-canvas" aria-hidden="true"></canvas>
+
+  <!-- Fixed Editorial Top Telemetry Bar -->
+  <header class="hud-header">
+    <div class="hud-left">
+      <a href="./index.html" class="brand" title="返回 MATH // GALLERY 总览大厅">
+        <span class="brand-dot"></span>
+        <span class="mono brand-name">MATH // GALLERY</span>
+      </a>
+      <nav class="hud-vols mono" aria-label="Exhibition Volumes">
+        <a href="./index.html" class="hud-vol-link">HALL</a>
+        <a href="./linear.html" class="hud-vol-link">01 ALGEBRA</a>
+        <a href="./analysis.html" class="hud-vol-link">02 ANALYSIS</a>
+        <a href="./probability.html" class="hud-vol-link">03 PROBABILITY</a>
+        <a href="./frontiers.html" class="hud-vol-link is-active">04 FRONTIERS</a>
+      </nav>
+    </div>
+
+    <div class="hud-center mono">
+      <span id="hud-section">01 / OVERTURE</span>
+      <span class="hud-divider"></span>
+      <span id="hud-axis">AXIS: Y ↓</span>
+    </div>
+
+    <div class="hud-right">
+      <div class="hud-telemetry mono">
+        <span id="hud-velocity">v 0000</span>
+        <span class="hud-sep">|</span>
+        <span id="hud-progress">00%</span>
+      </div>
+      <div class="audio-control" id="audio-control">
+        <button id="audio-toggle" class="audio-btn mono" type="button" aria-pressed="false" title="Toggle Precision Acoustics &amp; Cello Ambience">
+          <span class="audio-dot"></span>
+          <span id="audio-label">AUDIO: OFF</span>
+        </button>
+        <button id="audio-level-trigger" class="audio-level-btn mono" type="button" aria-expanded="false" aria-label="Adjust Master Audio Level">60%</button>
+        <div class="audio-popover mono" role="region" aria-label="Master Audio Level">
+          <div class="audio-pop-head">
+            <span>MASTER LEVEL</span>
+            <span id="audio-vol-val" class="klein-text">60%</span>
+          </div>
+          <input id="audio-volume" type="range" min="0" max="100" step="1" value="60" />
+          <div class="audio-pop-foot">SOFT LIMITER · SAVED LOCALLY</div>
+        </div>
+      </div>
+      <button id="menu-toggle" class="menu-btn mono" type="button" aria-expanded="false">
+        <span>INDEX</span>
+        <span class="menu-bars"><i></i><i></i></span>
+      </button>
+    </div>
+    <div class="hud-progress-track"><div id="hud-progress-bar"></div></div>
+  </header>
+
+  <!-- Fullscreen Curtain Navigation Menu -->
+  <nav id="curtain-menu" class="curtain-menu" aria-hidden="true">
+    <div class="curtain-grid">
+      <div class="curtain-col-left">
+        <p class="mono label-klein-bright">MATH // GALLERY — VOL. 04 MILLENNIUM FRONTIERS</p>
+        <div class="curtain-vol-switch mono">
+          <a href="./index.html" class="curtain-vol-link">HALL · 总览大厅</a>
+          <a href="./linear.html" class="curtain-vol-link">VOL. 01 · LINEAR ALGEBRA</a>
+          <a href="./analysis.html" class="curtain-vol-link">VOL. 02 · MATHEMATICAL ANALYSIS</a>
+          <a href="./probability.html" class="curtain-vol-link">VOL. 03 · STOCHASTIC ORDER</a>
+          <a href="./frontiers.html" class="curtain-vol-link is-current">VOL. 04 · MILLENNIUM FRONTIERS</a>
+        </div>
+        <ul class="curtain-links">
+          <li><button type="button" data-scroll-to="#hero"><span class="mono">01</span><span class="serif">Overture · 拓扑星盘序章</span></button></li>
+          <li><button type="button" data-scroll-to="#manifesto"><span class="mono">02</span><span class="serif">Manifesto · 人类理性的悬崖</span></button></li>
+          <li><button type="button" data-scroll-to="#gallery-runway"><span class="mono">03</span><span class="serif">Exhibition → 七大千禧年数学难题</span></button></li>
+          <li><button type="button" data-scroll-to="#sandbox"><span class="mono">04</span><span class="serif">Zeta Spiral Lab · 黎曼临界带实验台</span></button></li>
+          <li><button type="button" data-scroll-to="#atlas"><span class="mono">05</span><span class="serif">Unsolved Atlas · 考拉兹与哥德巴赫暗馆</span></button></li>
+        </ul>
+      </div>
+      <div class="curtain-col-right mono">
+        <div class="curtain-spec">
+          <div class="spec-row"><span>SUBJECT</span><span>MILLENNIUM PRIZE &amp; CONJECTURES</span></div>
+          <div class="spec-row"><span>EXHIBITS</span><span>7 PRIZE PLATES + 2 LABS</span></div>
+          <div class="spec-row"><span>STATUS</span><span>1 SOLVED · 6 UNSOLVED ($6M)</span></div>
+          <div class="spec-row"><span>TRAJECTORY</span><span>DESCEND ↓ → TRAVERSE → ↓</span></div>
+        </div>
+        <p class="curtain-quote serif">
+          “We must know — we will know.” — David Hilbert
+        </p>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Main Document Flow -->
+  <main id="smooth-content">
+    <!-- =========================================================
+         ACT I · 3D TREFOIL KNOT ASTROLABE HERO (VERTICAL)
+         ========================================================= -->
+    <section id="hero" class="hero">
+      <div class="hero-frame">
+        <div class="hero-corner top-left mono">
+          <span>FIG. 04 / TREFOIL MANIFOLD ASTROLABE</span>
+          <span>CLAY MATHEMATICS INSTITUTE · AD 2000</span>
+        </div>
+        <div class="hero-corner top-right mono">
+          <span>FRONTIER: 7 MILLENNIUM PROBLEMS</span>
+          <span id="hero-cursor-coord">σ: 0.50  t: 14.13</span>
+        </div>
+
+        <div class="hero-holo-stage">
+          <canvas id="frontiers-hero-canvas"></canvas>
+          <div class="holo-reticle" aria-hidden="true">
+            <span class="reticle-ring"></span>
+            <span class="reticle-axis h"></span>
+            <span class="reticle-axis v"></span>
+          </div>
+        </div>
+
+        <div class="hero-typography">
+          <div class="hero-kicker mono">
+            <span class="klein-pill">VOL. 04</span>
+            <span>MILLENNIUM PRIZE PROBLEMS &amp; OPEN CONJECTURES</span>
+          </div>
+          <h1 class="hero-title">
+            <span class="title-line">
+              <span class="serif-display">MILLENNIUM</span>
+              <span class="serif-italic klein-text">Frontiers</span>
+            </span>
+            <span class="title-sub-cn">理性之巅 · 千禧年难题与未解猜想</span>
+          </h1>
+          <div class="hero-bottom-row">
+            <p class="hero-lead">
+              数学家今天究竟在思考什么？跳过令人望而生畏的论文术语，亲手把玩七座悬赏百万美元的理性高峰——从素数交响的临界线，到湍流漩涡、夸克通量管与高维代数拼图。
+            </p>
+            <div class="hero-actions">
+              <button type="button" class="btn-klein mono" data-scroll-to="#gallery-runway">
+                ENTER EXHIBITION →
+              </button>
+              <button type="button" class="btn-outline mono" data-scroll-to="#sandbox">
+                ZETA SPIRAL LAB
+              </button>
+              <button type="button" class="btn-outline mono" data-scroll-to="#atlas">
+                UNSOLVED ATLAS
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-scroll-cue mono">
+          <span>SCROLL TO DESCEND</span>
+          <div class="scroll-line"><i></i></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         ACT II · EDITORIAL MANIFESTO (DARK OBSIDIAN CONTRAST BAND)
+         ========================================================= -->
+    <section id="manifesto" class="manifesto">
+      <div class="manifesto-inner">
+        <div class="manifesto-header">
+          <span class="mono label-klein-bright">02 / CURATORIAL MANIFESTO · THE EDGE OF KNOWLEDGE</span>
+          <h2 class="manifesto-headline serif">
+            七座悬赏百万美元的山峰，<br />
+            <em>丈量着人类理性的疆界。</em>
+          </h2>
+        </div>
+
+        <div class="manifesto-spread">
+          <div class="manifesto-card arithmetic-card">
+            <div class="card-tag mono">WHY SEVEN MILLENNIUM PROBLEMS</div>
+            <div class="struck-formula mono">
+              <div class="formula-row">ζ(s) = 0  ⇒  Re(s) = 1/2 ?</div>
+              <div class="formula-row">P = NP ?  ·  Δ_YM &gt; 0 ?</div>
+              <div class="formula-row">∂u/∂t + (u·∇)u = −∇p + νΔu</div>
+            </div>
+            <p class="card-desc">
+              公元 2000 年，克雷数学研究所遴选出七道人类至今最深邃的数学悬案，每题悬赏一百万美元。二十余年过去，仅有庞加莱猜想被佩雷尔曼攻克。它们不是象牙塔里的文字游戏，而是素数密码、计算极限、流体混沌与量子宇宙的底层源码。
+            </p>
+          </div>
+
+          <div class="manifesto-card geometry-card">
+            <div class="card-tag mono">HOW TO EXPLORE THIS PAVILION</div>
+            <div class="essence-grid">
+              <div class="essence-item">
+                <span class="mono klein-index">01</span>
+                <div>
+                  <h3>数论与密码之谜</h3>
+                  <p>黎曼猜想与 BSD 猜想隐藏着素数与有理点的深层节律——零点位置一旦偏移，素数音乐即刻失真。</p>
+                </div>
+              </div>
+              <div class="essence-item">
+                <span class="mono klein-index">02</span>
+                <div>
+                  <h3>计算与拓扑的边界</h3>
+                  <p>P vs NP 拷问创造与检验的鸿沟；庞加莱猜想用一根套索丈量宇宙是否藏着洞。</p>
+                </div>
+              </div>
+              <div class="essence-item">
+                <span class="mono klein-index">03</span>
+                <div>
+                  <h3>物理世界的数学基石</h3>
+                  <p>纳维-斯托克斯方程追问湍流会否在有限时间爆破；杨-米尔斯方程解释为何万物拥有质量。</p>
+                </div>
+              </div>
+              <div class="essence-item">
+                <span class="mono klein-index">04</span>
+                <div>
+                  <h3>高维几何与初等悬案</h3>
+                  <p>霍奇猜想用代数积木拼装拓扑幽灵；暗馆里的考拉兹与哥德巴赫，连小学生都能读懂却难倒全人类。</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="manifesto-transition mono">
+          <span>NEXT PHASE: HORIZONTAL MILLENNIUM CORRIDOR (7 PLATES)</span>
+          <span class="transition-arrow">↓ TURNS INTO →</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         ACT III · PINNED HORIZONTAL GALLERY (7 MILLENNIUM PLATES)
+         ========================================================= -->
+    <section id="gallery-runway" class="gallery-runway">
+      <div class="gallery-sticky">
+        <div class="gallery-topbar mono">
+          <div class="gallery-topbar-left">
+            <span class="klein-dot-sm"></span>
+            <span>03 / SEVEN MILLENNIUM PRIZE PROBLEMS</span>
+          </div>
+          <div class="gallery-topbar-right">
+            <div class="calibration-pips" id="calibration-pips" title="Millennium Calibrations Discovered">
+              <span class="pip-label">DISCOVERY</span>
+              <i class="pip" data-pip="1"></i>
+              <i class="pip" data-pip="2"></i>
+              <i class="pip" data-pip="3"></i>
+              <i class="pip" data-pip="4"></i>
+              <i class="pip" data-pip="5"></i>
+              <i class="pip" data-pip="6"></i>
+              <i class="pip" data-pip="7"></i>
+            </div>
+            <span id="gallery-plate-indicator">PLATE 01 / 07</span>
+          </div>
+        </div>
+
+        <div id="gallery-track" class="gallery-track">
+          <!-- PLATE 01: RIEMANN HYPOTHESIS -->
+          <article class="plate" data-plate="01" id="plate-el-1">
+            <div class="plate-editorial">
+              <div>
+                <div class="plate-meta mono">
+                  <span class="plate-num">PLATE 01</span>
+                  <span class="prize-badge">UNSOLVED · $1,000,000</span>
+                </div>
+                <h2 class="plate-title serif">
+                  黎曼猜想<br /><em>Riemann Hypothesis</em>
+                </h2>
+              </div>
+
+              <div class="calibration-card" id="calib-card-1">
+                <div class="calib-head mono">
+                  <span class="calib-tag">CALIBRATION 01</span>
+                  <span class="calib-state" data-calib-state>AWAITING</span>
+                </div>
+                <p class="calib-prompt">
+                  在画布左侧将红点 <strong>ρ₁ 拖回克莱因蓝临界线 Re(s)=½</strong>，再把下方谐波零点数推至 <strong>K ≥ 10</strong>，看平滑曲线瞬间咬合素数阶梯。
+                </p>
+                <div class="calib-epiphany" data-calib-epiphany>
+                  <span class="mono klein-text">EPIPHANY · 素数的隐藏交响</span>
+                  <p>只要所有非平凡零点都严格排在 Re(s) = 1/2 这条孤线上，素数的分布误差就被锁定在最优的平方根级界限内。</p>
+                </div>
+              </div>
+
+              <div class="frontier-slider-box mono">
+                <div class="frontier-slider-head">
+                  <span>HARMONIC ZEROS (K)</span>
+                  <span id="rh-k-val" class="klein-text">K = 4</span>
+                </div>
+                <input id="rh-k-slider" type="range" min="1" max="20" step="1" value="4" />
+              </div>
+
+              <div class="plate-telemetry mono" id="telemetry-f-1">
+                <div class="tele-box">
+                  <span class="tele-label">Re(ρ₁)</span>
+                  <span class="tele-val crimson-text" data-field="sigma">0.78</span>
+                </div>
+                <div class="tele-box">
+                  <span class="tele-label">RMS ERROR</span>
+                  <span class="tele-val" data-field="err">1.42</span>
+                </div>
+                <div class="tele-box">
+                  <span class="tele-label">STATUS</span>
+                  <span class="tele-val" data-field="status">OFF-LINE</span>
+                </div>
+              </div>
+
+              <details class="def-drawer">
+                <summary class="mono"><span>DEF. 数学注脚</span><i>+</i></summary>
+                <p>黎曼猜想（1859）断言：黎曼 ζ 函数 ζ(s) 的所有非平凡零点均位于临界线 Re(s) = 1/2 上。它们如同基频泛音，共同编织出素数计数函数 π(x)。</p>
+              </details>
+
+              <div class="plate-presets mono">
+                <button type="button" id="btn-rh-snap" class="btn-inline-klein">LOCK Re(s)=½</button>
+                <button type="button" id="btn-rh-off">DRIFT OFF-LINE</button>
+              </div>
+            </div>
+            <div class="plate-canvas-wrap">
+              <canvas class="la-canvas" id="canvas-f-1"></canvas>
+              <div class="canvas-caption mono">DRAG ρ₁ IN LEFT STRIP TO Re(s) = 0.5 · WATCH π(x) HARMONICS SNAP</div>
+            </div>
+          </article>
+
+          <!-- PLATE 02: P vs NP -->
+          <article class="plate" data-plate="02" id="plate-el-2">
+            <div class="plate-editorial">
+              <div>
+                <div class="plate-meta mono">
+                  <span class="plate-num">PLATE 02</span>
+                  <span class="prize-badge">UNSOLVED · $1,000,000</span>
+                </div>
+                <h2 class="plate-title serif">
+                  P vs NP 问题<br /><em>Search vs Verification</em>
+                </h2>
+              </div>
+
+              <div class="calibration-card" id="calib-card-2">
+                <div class="calib-head mono">
+                  <span class="calib-tag">CALIBRATION 02</span>
+                  <span class="calib-state" data-calib-state>AWAITING</span>
+                </div>
+                <p class="calib-prompt">
+                  依次点击图中 <strong>7 个节点连成最短闭环</strong>（预算 ≤ 25.0），再拖动下方城市规模 <strong>N → 20</strong>，感受验证瞬间完成与穷举组合爆炸的天壤之别。
+                </p>
+                <div class="calib-epiphany" data-calib-epiphany>
+                  <span class="mono klein-text">EPIPHANY · 创造与检验的鸿沟</span>
+                  <p>给出一份解，计算机在 O(N) 内就能验真；但从零搜出最优解需要面对 N! 的宇宙级悬崖。P = NP 追问：是否存在绕过悬崖的捷径？</p>
+                </div>
+              </div>
+
+              <div class="frontier-slider-box mono">
+                <div class="frontier-slider-head">
+                  <span>PROBLEM SCALE (N CITIES)</span>
+                  <span id="pnp-n-val" class="klein-text">N = 7</span>
+                </div>
+                <input id="pnp-n-slider" type="range" min="5" max="20" step="1" value="7" />
+              </div>
+
+              <div class="plate-telemetry mono" id="telemetry-f-2">
+                <div class="tele-box">
+                  <span class="tele-label">NODES</span>
+                  <span class="tele-val" data-field="nodes">1 / 7</span>
+                </div>
+                <div class="tele-box">
+                  <span class="tele-label">TOUR LEN</span>
+                  <span class="tele-val klein-text" data-field="len">0.0</span>
+                </div>
+                <div class="tele-box">
+                  <span class="tele-label">VERIFIER</span>
+                  <span class="tele-val" data-field="ver">OPEN</span>
+                </div>
+              </div>
+
+              <details class="def-drawer">
+                <summary class="mono"><span>DEF. 数学注脚</span><i>+</i></summary>
+                <p>P 类问题可由确定性图灵机在多项式时间求解；NP 类问题的解可在多项式时间验证。若 P = NP，现代公钥加密将瞬间失效。</p>
+              </details>
+
+              <div class="plate-presets mono">
+                <button type="button" id="btn-pnp-solve" class="btn-inline-klein">OPTIMAL TOUR</button>
+                <button type="button" id="btn-pnp-clear">CLEAR PATH</button>
+              </div>
+            </div>
+            <div class="plate-canvas-wrap">
+              <canvas class="la-canvas" id="canvas-f-2"></canvas>
+              <div class="canvas-caption mono">CLICK NODES A–G TO FORM CLOSED LOOP · WATCH O(N²) vs N! CLIFF</div>
+            </div>
+          </article>
+
+          <!-- PLATE 03: POINCARÉ CONJECTURE (SOLVED) -->
+          <article class="plate" data-plate="03" id="plate-el-3">
+            <div class="plate-editorial">
+              <div>
+                <div class="plate-meta mono">
+                  <span class="plate-num">PLATE 03</span>
+                  <span class="prize-badge is-solved">SOLVED · 2003 ✓</span>
+                </div>
+                <h2 class="plate-title serif">
+                  庞加莱猜想<br /><em>Poincaré Conjecture</em>
+                </h2>
+              </div>
+
+              <div class="calibration-card" id="calib-card-3">
+                <div class="calib-head mono">
+                  <span class="calib-tag">CALIBRATION 03</span>
+                  <span class="calib-state" data-calib-state>AWAITING</span>
+                </div>
+                <p class="calib-prompt">
+                  先在<strong>环面</strong>上收紧套索感受它被孔洞死死卡住；再切换至<strong>球面</strong>将套索缩成一个点，或启动<strong>里奇流</strong>把崎岖流形熨平为完美球体。
+                </p>
+                <div class="calib-epiphany" data-calib-epiphany>
+                  <span class="mono klein-text">EPIPHANY · 唯一已被攻克的千禧高峰</span>
+                  <p>任何封闭且每条套索都能缩成一点的三维空间，本质上都与三维球面等价。格里戈里·佩雷尔曼在 2003 年借里奇流终结了百年悬案。</p>
+                </div>
+              </div>
+
+              <div class="frontier-slider-box mono">
+                <div class="frontier-slider-head">
+                  <span>LASSO CONTRACTION</span>
+                  <span id="poin-r-val" class="klein-text">85%</span>
+                </div>
+                <input id="poin-r-slider" type="range" min="0" max="100" step="1" value="85" />
+              </div>
+
+              <div class="plate-telemetry mono" id="telemetry-f-3">
+                <div class="tele-box">
+                  <span class="tele-label">MANIFOLD</span>
+                  <span class="tele-val" data-field="surf">TORUS</span>
+                </div>
+                <div class="tele-box">
+                  <span class="tele-label">LOOP STATE</span>
+                  <span class="tele-val crimson-text" data-field="state">OPEN</span>
+                </div>
+                <div class="tele-box">
+                  <span class="tele-label">π₁ GROUP</span>
+                  <span class="tele-val" data-field="pi1">ℤ × ℤ</span>
+                </div>
+              </div>
+
+              <details class="def-drawer">
+                <summary class="mono"><span>DEF. 数学注脚</span><i>+</i></summary>
+                <p>庞加莱猜想（1904）：任一单连通闭三维流形必同胚于三维球面 S³。佩雷尔曼通过带手术的里奇流（Ricci Flow）于 2003 年证明。</p>
+              </details>
+
+              <div class="plate-presets mono">
+                <button type="button" data-poin-surf="torus" class="btn-inline-klein">TORUS (HOLE)</button>
+                <button type="button" data-poin-surf="sphere">SPHERE S³</button>
+                <button type="button" id="btn-poin-ricci">RICCI FLOW</button>
+              </div>
+            </div>
+            <div class="plate-canvas-wrap">
+              <canvas class="la-canvas" id="canvas-f-3"></canvas>
+              <div class="canvas-caption mono">DRAG INWARD TO SHRINK LASSO · TORUS SNAGS, SPHERE CONTRACTS TO POINT</div>
+            </div>
+          </article>
+
+          <!-- PLATE 04: NAVIER-STOKES EQUATIONS -->
+          <article class="plate" data-plate="04" id="plate-el-4">
+            <div class="plate-editorial">
+              <div>
+                <div class="plate-meta mono">
+                  <span class="plate-num">PLATE 04</span>
+                  <span class="prize-badge">UNSOLVED · $1,000,000</span>
+                </div>
+                <h2 class="plate-title serif">
+                  纳维-斯托克斯方程<br /><em>Navier-Stokes Flow</em>
+                </h2>
+              </div>
+
+              <div class="calibration-card" id="calib-card-4">
+                <div class="calib-head mono">
+                  <span class="calib-tag">CALIBRATION 04</span>
+                  <span class="calib-state" data-calib-state>AWAITING</span>
+                </div>
+                <p class="calib-prompt">
+                  将雷诺数滑块推至 <strong>Re ≥ 2600</strong>，并<strong>在右侧流体室点击或划动搅入漩涡</strong>，观察平滑层流裂变为高涡度湍流级联。
+                </p>
+                <div class="calib-epiphany" data-calib-epiphany>
+                  <span class="mono klein-text">EPIPHANY · 流体是否会瞬间爆破？</span>
+                  <p>这套方程统治着洋流、大气与飞机升力，但数学家至今无法证明：三维光滑流体在有限时间内，速度是否永远不会冲向无穷大（奇点爆破）。</p>
+                </div>
+              </div>
+
+              <div class="frontier-slider-box mono">
+                <div class="frontier-slider-head">
+                  <span>REYNOLDS NUMBER (Re)</span>
+                  <span id="ns-re-val" class="klein-text">Re = 180</span>
+                </div>
+                <input id="ns-re-slider" type="range" min="20" max="5000" step="20" value="180" />
+              </div>
+
+              <div class="plate-telemetry mono" id="telemetry-f-4">
+                <div class="tele-box">
+                  <span class="tele-label">REYNOLDS</span>
+                  <span class="tele-val klein-text" data-field="re">180</span>
+                </div>
+                <div class="tele-box">
+                  <span class="tele-label">PEAK |ω|</span>
+                  <span class="tele-val" data-field="vort">0.85</span>
+                </div>
+                <div class="tele-box">
+                  <span class="tele-label">REGIME</span>
+                  <span class="tele-val" data-field="reg">LAMINAR</span>
+                </div>
+              </div>
+
+              <details class="def-drawer">
+                <summary class="mono"><span>DEF. 数学注脚</span><i>+</i></summary>
+                <p>不可压缩纳维-斯托克斯方程：∂u/∂t + (u·∇)u = −∇p + νΔu，∇·u = 0。千禧问题要求证明三维光滑初值的全局光滑解存在，或构造有限时间爆破反例。</p>
+              </details>
+
+              <div class="plate-presets mono">
+                <button type="button" id="btn-ns-turb" class="btn-inline-klein">HIGH Re (3800)</button>
+                <button type="button" id="btn-ns-reset">CALM LAMINAR</button>
+              </div>
+            </div>
+            <div class="plate-canvas-wrap">
+              <canvas class="la-canvas" id="canvas-f-4"></canvas>
+              <div class="canvas-caption mono">CLICK OR SWIPE FLUID CHAMBER TO INJECT EDDIES · INCREASE Re FOR TURBULENCE</div>
+            </div>
+          </article>
+
+          <!-- PLATE 05: YANG-MILLS & MASS GAP -->
+          <article class="plate" data-plate="05" id="plate-el-5">
+            <div class="plate-editorial">
+              <div>
+                <div class="plate-meta mono">
+                  <span class="plate-num">PLATE 05</span>
+                  <span class="prize-badge">UNSOLVED · $1,000,000</span>
+                </div>
+                <h2 class="plate-title serif">
+                  杨-米尔斯质量间隙<br /><em>Yang-Mills Mass Gap</em>
+                </h2>
+              </div>
+
+              <div class="calibration-card" id="calib-card-5">
+                <div class="calib-head mono">
+                  <span class="calib-tag">CALIBRATION 05</span>
+                  <span class="calib-state" data-calib-state>AWAITING</span>
+                </div>
+                <p class="calib-prompt">
+                  在画布中<strong>向外用力拉开两颗夸克 q 与 q̄</strong>，将克莱因蓝胶子通量管拉过禁闭阈值，激发新的正反夸克对并点亮右侧<strong>质量间隙 Δ &gt; 0</strong>。
+                </p>
+                <div class="calib-epiphany" data-calib-epiphany>
+                  <span class="mono klein-text">EPIPHANY · 宇宙质量的底层起源</span>
+                  <p>电磁力随距离减弱，但强相互作用把夸克死死禁闭在能量绳索中。质子与中子 99% 的质量并非来自希格斯，而是源自杨-米尔斯场的严格正质量间隙 Δ &gt; 0。</p>
+                </div>
+              </div>
+
+              <div class="plate-telemetry mono" id="telemetry-f-5">
+                <div class="tele-box">
+                  <span class="tele-label">SEPARATION r</span>
+                  <span class="tele-val" data-field="sep">0.42 fm</span>
+                </div>
+                <div class="tele-box">
+                  <span class="tele-label">TUBE ENERGY</span>
+                  <span class="tele-val klein-text" data-field="energy">0.55 GeV</span>
+                </div>
+                <div class="tele-box">
+                  <span class="tele-label">MASS GAP Δ</span>
+                  <span class="tele-val klein-text" data-field="gap">&gt; 0</span>
+                </div>
+              </div>
+
+              <details class="def-drawer">
+                <summary class="mono"><span>DEF. 数学注脚</span><i>+</i></summary>
+                <p>要求对任意紧致单规范群 G，在四维欧氏空间严格构造量子杨-米尔斯理论，并证明其哈密顿量谱在真空态之上存在严格正的质量间隙 Δ &gt; 0。</p>
+              </details>
+
+              <div class="plate-presets mono">
+                <button type="button" id="btn-ym-snap" class="btn-inline-klein">STRETCH TO BREAK</button>
+                <button type="button" id="btn-ym-reset">RELAX TUBE</button>
+              </div>
+            </div>
+            <div class="plate-canvas-wrap">
+              <canvas class="la-canvas" id="canvas-f-5"></canvas>
+              <div class="canvas-caption mono">DRAG QUARKS APART HORIZONTALLY · OBSERVE STRING BREAKING &amp; MASS GAP Δ</div>
+            </div>
+          </article>
+
+          <!-- PLATE 06: BIRCH AND SWINNERTON-DYER -->
+          <article class="plate" data-plate="06" id="plate-el-6">
+            <div class="plate-editorial">
+              <div>
+                <div class="plate-meta mono">
+                  <span class="plate-num">PLATE 06</span>
+                  <span class="prize-badge">UNSOLVED · $1,000,000</span>
+                </div>
+                <h2 class="plate-title serif">
+                  BSD 猜想<br /><em>Elliptic Curves &amp; L(E, 1)</em>
+                </h2>
+              </div>
+
+              <div class="calibration-card" id="calib-card-6">
+                <div class="calib-head mono">
+                  <span class="calib-tag">CALIBRATION 06</span>
+                  <span class="calib-state" data-calib-state>AWAITING</span>
+                </div>
+                <p class="calib-prompt">
+                  在 <strong>L(E, 1) = 0</strong> 的曲线上<strong>沿椭圆曲线拖动蓝点 P</strong>，通过弦切反射构造新解 <strong>P ⊕ Q</strong>，感受单个生成元如何衍生出无穷个有理点。
+                </p>
+                <div class="calib-epiphany" data-calib-epiphany>
+                  <span class="mono klein-text">EPIPHANY · 方程的几何群律与分析回声</span>
+                  <p>BSD 猜想在代数与分析间架起神秘桥梁：只需查看解析函数 L(E, s) 在 s = 1 处是否为零，就能预言椭圆曲线究竟有有限个还是无穷多个有理数解。</p>
+                </div>
+              </div>
+
+              <div class="plate-telemetry mono" id="telemetry-f-6">
+                <div class="tele-box">
+                  <span class="tele-label">L(E, 1)</span>
+                  <span class="tele-val klein-text" data-field="lval">0.00</span>
+                </div>
+                <div class="tele-box">
+                  <span class="tele-label">RANK r</span>
+                  <span class="tele-val" data-field="rank">≥ 1 (∞)</span>
+                </div>
+                <div class="tele-box">
+                  <span class="tele-label">P ⊕ Q</span>
+                  <span class="tele-val klein-text" data-field="sum">(+0.0, +0.0)</span>
+                </div>
+              </div>
+
+              <details class="def-drawer">
+                <summary class="mono"><span>DEF. 数学注脚</span><i>+</i></summary>
+                <p>贝赫和斯维纳通-戴尔猜想断言：有理数域上椭圆曲线 E 的莫德尔-韦伊群秩 r，恰好等于其 Hasse-Weil L 函数 L(E, s) 在 s = 1 处的零点阶数。</p>
+              </details>
+
+              <div class="plate-presets mono">
+                <button type="button" data-bsd-rank="1" class="btn-inline-klein">L(E,1)=0 · INFINITE</button>
+                <button type="button" data-bsd-rank="0">L(E,1)≠0 · FINITE</button>
+              </div>
+            </div>
+            <div class="plate-canvas-wrap">
+              <canvas class="la-canvas" id="canvas-f-6"></canvas>
+              <div class="canvas-caption mono">DRAG POINT P ALONG THE CURVE · CHORD + REFLECTION GENERATES P ⊕ Q</div>
+            </div>
+          </article>
+
+          <!-- PLATE 07: HODGE CONJECTURE -->
+          <article class="plate" data-plate="07" id="plate-el-7">
+            <div class="plate-editorial">
+              <div>
+                <div class="plate-meta mono">
+                  <span class="plate-num">PLATE 07</span>
+                  <span class="prize-badge">UNSOLVED · $1,000,000</span>
+                </div>
+                <h2 class="plate-title serif">
+                  霍奇猜想<br /><em>Hodge Conjecture</em>
+                </h2>
+              </div>
+
+              <div class="calibration-card" id="calib-card-7">
+                <div class="calib-head mono">
+                  <span class="calib-tag">CALIBRATION 07</span>
+                  <span class="calib-state" data-calib-state>AWAITING</span>
+                </div>
+                <p class="calib-prompt">
+                  调节下方三个代数闭链权重 <strong>c₁, c₂, c₃</strong>，将克莱因蓝拼装轮廓与虚线目标拓扑类重合至 <strong>MATCH ≥ 94%</strong>。
+                </p>
+                <div class="calib-epiphany" data-calib-epiphany>
+                  <span class="mono klein-text">EPIPHANY · 用多项式积木拼装高维灵魂</span>
+                  <p>在光滑复射影代数簇上，霍奇猜想试图回答：每一个看似抽象的“拓扑幽灵（霍奇类）”，是否都能用多项式方程切出的几何积木精确拼装？</p>
+                </div>
+              </div>
+
+              <div class="hodge-sliders mono">
+                <div class="frontier-slider-box">
+                  <div class="frontier-slider-head"><span>ALGEBRAIC CYCLE c₁ [Z₁]</span><span id="hodge-v1" class="klein-text">+0.20</span></div>
+                  <input id="hodge-s1" type="range" min="-1" max="1" step="0.05" value="0.20" />
+                </div>
+                <div class="frontier-slider-box">
+                  <div class="frontier-slider-head"><span>ALGEBRAIC CYCLE c₂ [Z₂]</span><span id="hodge-v2" class="klein-text">+0.40</span></div>
+                  <input id="hodge-s2" type="range" min="-1" max="1" step="0.05" value="0.40" />
+                </div>
+                <div class="frontier-slider-box">
+                  <div class="frontier-slider-head"><span>ALGEBRAIC CYCLE c₃ [Z₃]</span><span id="hodge-v3" class="klein-text">-0.20</span></div>
+                  <input id="hodge-s3" type="range" min="-1" max="1" step="0.05" value="-0.20" />
+                </div>
+              </div>
+
+              <details class="def-drawer">
+                <summary class="mono"><span>DEF. 数学注脚</span><i>+</i></summary>
+                <p>霍奇猜想断言：非奇异复射影代数簇上的每个有理霍奇类，都是代数闭链上同调类的有理线性组合 Σ cᵢ[Zᵢ]。</p>
+              </details>
+
+              <div class="plate-presets mono">
+                <button type="button" id="btn-hodge-align" class="btn-inline-klein">SNAP ALGEBRAIC LOCK</button>
+                <button type="button" id="btn-hodge-reset">RESET</button>
+              </div>
+            </div>
+            <div class="plate-canvas-wrap">
+              <canvas class="la-canvas" id="canvas-f-7"></canvas>
+              <div class="canvas-caption mono">BLEND POLYNOMIAL CYCLES c₁Z₁ + c₂Z₂ + c₃Z₃ TO MATCH TARGET HODGE CLASS</div>
+            </div>
+          </article>
+        </div>
+
+        <!-- Horizontal Museum Rail Progress -->
+        <div class="gallery-rail">
+          <div class="rail-track"><div id="gallery-rail-fill" class="rail-fill"></div></div>
+          <div class="rail-footer">
+            <div class="rail-labels mono">
+              <button type="button" class="rail-btn" data-rail-jump="0">01 RIEMANN</button>
+              <button type="button" class="rail-btn" data-rail-jump="1">02 P vs NP</button>
+              <button type="button" class="rail-btn" data-rail-jump="2">03 POINCARÉ ✓</button>
+              <button type="button" class="rail-btn" data-rail-jump="3">04 NAVIER-STOKES</button>
+              <button type="button" class="rail-btn" data-rail-jump="4">05 YANG-MILLS</button>
+              <button type="button" class="rail-btn" data-rail-jump="5">06 BSD</button>
+              <button type="button" class="rail-btn" data-rail-jump="6">07 HODGE</button>
+            </div>
+            <div class="rail-stepper mono" aria-label="Plate Navigation">
+              <button type="button" class="rail-step-btn" id="rail-prev" aria-label="Previous Plate">←</button>
+              <button type="button" class="rail-step-btn" id="rail-next" aria-label="Next Plate">→</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         ACT IV · VERTICAL RESOLUTION: ZETA SPIRAL LAB
+         ========================================================= -->
+    <section id="sandbox" class="sandbox">
+      <div class="sandbox-inner">
+        <div class="sandbox-header">
+          <div>
+            <span class="mono label-klein">04 / COMPLEX CRITICAL STRIP LABORATORY</span>
+            <h2 class="sandbox-title serif">Zeta Spiral Lab · <em>黎曼临界带螺旋台</em></h2>
+          </div>
+          <p class="sandbox-sub">
+            使用高精度欧拉-麦克劳林求和实时计算复平面轨迹 <span class="mono">ζ(σ + it)</span>。只有当实部锁定在 <strong>σ = 0.50</strong> 时，克莱因蓝螺旋才会一次次精准穿过原点 <span class="mono">(0, 0)</span>；稍有偏移，曲线便彻底错失零点。
+          </p>
+        </div>
+
+        <div class="sandbox-grid">
+          <div class="sandbox-stage">
+            <canvas id="zeta-lab-canvas" class="la-canvas"></canvas>
+            <div class="sandbox-overlay-badge mono">
+              <span id="zeta-badge">Re(s) = 0.50 · CRITICAL LINE</span>
+              <span>·</span>
+              <span>DRAG RIGHT STRIP TO SCRUB t</span>
+            </div>
+          </div>
+
+          <aside class="sandbox-deck">
+            <div class="deck-section">
+              <div class="deck-label mono">JUMP TO NON-TRIVIAL ZEROS (Re = 0.5)</div>
+              <div class="zero-grid mono">
+                <button type="button" data-zeta-zero="14.134725" class="is-active">t₁ = 14.13</button>
+                <button type="button" data-zeta-zero="21.022040">t₂ = 21.02</button>
+                <button type="button" data-zeta-zero="25.010858">t₃ = 25.01</button>
+                <button type="button" data-zeta-zero="30.424876">t₄ = 30.42</button>
+                <button type="button" data-zeta-zero="32.935062">t₅ = 32.94</button>
+                <button type="button" data-zeta-zero="37.586178">t₆ = 37.59</button>
+              </div>
+            </div>
+
+            <div class="deck-section">
+              <div class="frontier-slider-box mono">
+                <div class="frontier-slider-head">
+                  <span>REAL PART σ = Re(s)</span>
+                  <span id="zeta-sigma-val" class="klein-text">0.50</span>
+                </div>
+                <input id="zeta-sigma-slider" type="range" min="0.15" max="0.85" step="0.01" value="0.50" />
+              </div>
+              <div class="frontier-slider-box mono" style="margin-top:8px;">
+                <div class="frontier-slider-head">
+                  <span>IMAGINARY HEIGHT t = Im(s)</span>
+                  <span id="zeta-t-val" class="klein-text">14.13</span>
+                </div>
+                <input id="zeta-t-slider" type="range" min="0" max="52" step="0.05" value="14.13" />
+              </div>
+            </div>
+
+            <div class="deck-section">
+              <div class="plate-presets mono" style="margin-top:0;">
+                <button type="button" id="btn-zeta-sweep" class="btn-inline-klein" style="flex:1;">SWEEP t ▶</button>
+                <button type="button" id="btn-zeta-crit" style="flex:1;">SNAP σ = 0.50</button>
+              </div>
+              <div class="toggle-row mono" style="margin-top:10px;">
+                <label><input id="toggle-zeta-ghost" type="checkbox" checked /> Show Full Spiral Ghost</label>
+              </div>
+            </div>
+
+            <div class="deck-telemetry mono">
+              <div><span>ζ(σ + it)</span><strong id="zeta-val-out" class="klein-text">0.000 + 0.000i</strong></div>
+              <div><span>MODULUS |ζ(s)|</span><strong id="zeta-mag-out" class="klein-text">0.0000</strong></div>
+              <div><span>CRITICAL STATUS</span><strong id="zeta-state-out" class="klein-text">ZERO LOCKED</strong></div>
+              <div><span>NEAREST ZERO</span><strong id="zeta-near-out">t = 14.135</strong></div>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         ACT V · DARK CONTRAST PAVILION: UNSOLVED ELEMENTARY ATLAS
+         ========================================================= -->
+    <section id="atlas" class="fourier-pavilion">
+      <div class="fourier-inner">
+        <div class="fourier-header">
+          <div>
+            <span class="mono label-klein-bright">05 / UNSOLVED ELEMENTARY ATLAS · OPEN CONJECTURES</span>
+            <h2 class="fourier-title serif">
+              未解星图 · <em>Collatz &amp; Goldbach</em>
+            </h2>
+          </div>
+          <p class="fourier-sub">
+            数学最迷人的悖论之一：只需小学生算术就能写出的猜想，却让全人类束手无策数百年。在暗馆中追踪<strong>考拉兹冰雹轨迹（3n+1）</strong>如何历经狂暴爬升终落入 4→2→1，或滑动扫描<strong>哥德巴赫彗星</strong>检验任意偶数的素数拆解。
+          </p>
+        </div>
+
+        <div class="fourier-grid">
+          <aside class="fourier-deck">
+            <div class="deck-section">
+              <div class="deck-label mono">CONJECTURE ATLAS MODE</div>
+              <div class="atlas-mode-grid mono">
+                <button type="button" data-atlas-mode="collatz" class="is-active">COLLATZ 3n+1</button>
+                <button type="button" data-atlas-mode="goldbach">GOLDBACH COMET</button>
+              </div>
+            </div>
+
+            <div class="deck-section" id="atlas-collatz-controls">
+              <div class="deck-label mono">HAILSTONE SEED n₀ (3 – 500)</div>
+              <div class="fourier-slider-row mono">
+                <input id="collatz-seed-slider" type="range" min="3" max="500" step="1" value="27" />
+                <strong id="collatz-seed-val" class="klein-bright-text">27</strong>
+              </div>
+              <div class="fourier-presets mono" style="margin-top:10px;">
+                <button type="button" data-collatz-preset="27" class="is-active">n₀ = 27 (PEAK 9232)</button>
+                <button type="button" data-collatz-preset="97">n₀ = 97 (118 STEPS)</button>
+                <button type="button" data-collatz-preset="255">n₀ = 255</button>
+                <button type="button" data-collatz-preset="319">n₀ = 319</button>
+              </div>
+            </div>
+
+            <div class="deck-section" id="atlas-goldbach-controls" style="display:none;">
+              <div class="deck-label mono">EVEN INTEGER 2n (4 – 400)</div>
+              <div class="fourier-slider-row mono">
+                <input id="goldbach-n-slider" type="range" min="4" max="400" step="2" value="100" />
+                <strong id="goldbach-n-val" class="klein-bright-text">100</strong>
+              </div>
+              <div class="fourier-presets mono" style="margin-top:10px;">
+                <button type="button" data-goldbach-preset="28">2n = 28</button>
+                <button type="button" data-goldbach-preset="100" class="is-active">2n = 100</button>
+                <button type="button" data-goldbach-preset="210">2n = 210 (DIV BY 6)</button>
+                <button type="button" data-goldbach-preset="390">2n = 390</button>
+              </div>
+            </div>
+
+            <div class="fourier-hint mono">
+              <span id="atlas-live-stat">n₀ = 27 · STOPPING TIME = 111 STEPS · PEAK = 9232</span>
+              <p id="atlas-desc">偶数除以 2，奇数乘 3 加 1——哪怕是区区 27，也会一路飙升至 9232 后才坍缩进 4→2→1 循环。埃尔德什曾说：“数学还没有准备好回答这样的问题。”</p>
+              <button id="btn-atlas-replay" type="button" class="btn-top mono" style="margin-top:12px;width:100%;">REPLAY HAILSTONE PULSE</button>
+            </div>
+          </aside>
+
+          <div class="fourier-stage">
+            <canvas id="atlas-canvas" class="fourier-canvas"></canvas>
+            <div class="fourier-badge mono" id="atlas-badge">CLICK TO REPLAY ORBIT · EVERY TESTED INTEGER FALLS TO 1</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         COLOPHON FOOTER
+         ========================================================= -->
+    <footer class="colophon">
+      <div class="colophon-inner">
+        <div class="colophon-top">
+          <div>
+            <p class="mono label-klein">MATH // GALLERY · MATHEMATICAL MONOGRAPH</p>
+            <h2 class="serif colophon-title">
+              站在已知的边缘，<br /><em>凝望尚未被照亮的理性星海。</em>
+            </h2>
+          </div>
+          <button type="button" class="btn-top mono" data-scroll-to="#hero">
+            BACK TO TOP ↑
+          </button>
+        </div>
+        <div class="colophon-volumes mono">
+          <a href="./index.html" class="vol-item">
+            <span>HUB</span>
+            <strong>GALLERY LOBBY</strong>
+            <em>ALL EXHIBITIONS →</em>
+          </a>
+          <a href="./linear.html" class="vol-item">
+            <span>VOL. 01</span>
+            <strong>LINEAR ALGEBRA</strong>
+            <em>VISIT EXHIBITION →</em>
+          </a>
+          <a href="./analysis.html" class="vol-item">
+            <span>VOL. 02</span>
+            <strong>MATHEMATICAL ANALYSIS</strong>
+            <em>VISIT EXHIBITION →</em>
+          </a>
+          <a href="./probability.html" class="vol-item">
+            <span>VOL. 03</span>
+            <strong>STOCHASTIC ORDER</strong>
+            <em>VISIT EXHIBITION →</em>
+          </a>
+          <a href="./frontiers.html" class="vol-item active">
+            <span>VOL. 04</span>
+            <strong>MILLENNIUM FRONTIERS</strong>
+            <em>NOW EXHIBITING</em>
+          </a>
+        </div>
+        <div class="colophon-bottom mono">
+          <span>MATH // GALLERY — ZERO-DEPENDENCY VANILLA ES MODULES · WEBGL + CANVAS 2D</span>
+          <span>IKB #002FA7 · MILLENNIUM PRIZE PROBLEMS &amp; OPEN CONJECTURES</span>
+        </div>
+      </div>
+    </footer>
+  </main>
+
+  <script type="module" src="./src/frontiersApp.js"></script>
+</body>
+</html>

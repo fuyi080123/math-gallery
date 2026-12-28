@@ -1,0 +1,148 @@
+/* ==========================================================================
+   MATH // GALLERY · VOL. 04 MILLENNIUM FRONTIERS — Addendum Stylesheet
+   Layers cleanly onto styles/gallery.css · Strict Alabaster / Obsidian / Klein
+   ========================================================================== */
+
+.frontiers-page #frontiers-hero-canvas {
+  width: min(700px, 86vw);
+  height: min(680px, 78vh);
+  height: min(680px, 78dvh);
+  display: block;
+}
+
+/* 7 Millennium Prize Plates require 740vh pinned horizontal runway on desktop */
+.frontiers-page .gallery-runway {
+  height: 740vh;
+}
+
+.frontiers-page .curtain-menu {
+  overflow-y: auto;
+  opacity: 0;
+  visibility: hidden;
+  transition: transform 0.72s cubic-bezier(0.76, 0, 0.24, 1), opacity 0.35s ease, visibility 0s linear 0.72s;
+}
+
+.frontiers-page .curtain-menu.is-open {
+  opacity: 1;
+  visibility: visible;
+  transition: transform 0.72s cubic-bezier(0.76, 0, 0.24, 1), opacity 0.35s ease, visibility 0s linear 0s;
+}
+
+/* Status Stamp inside each Millennium Prize Plate */
+.prize-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 2px 8px;
+  font-size: 9px;
+  letter-spacing: 0.14em;
+  border: 1px solid rgba(196, 40, 71, 0.38);
+  color: var(--crimson);
+  background: rgba(196, 40, 71, 0.05);
+}
+
+.prize-badge.is-solved {
+  border-color: var(--klein);
+  background: var(--klein);
+  color: #ffffff;
+}
+
+/* Compact inline slider block inside Plates & Zeta Lab */
+.frontier-slider-box {
+  padding: 9px 12px;
+  border: 1px solid var(--line-light);
+  background: rgba(243, 244, 246, 0.72);
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.frontier-slider-head {
+  display: flex;
+  justify-content: space-between;
+  font-size: 9.5px;
+  letter-spacing: 0.12em;
+  color: var(--ink-muted);
+}
+
+.frontier-slider-box input[type="range"] {
+  width: 100%;
+  accent-color: var(--klein);
+  cursor: pointer;
+}
+
+.hodge-sliders {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+/* Zeta Zero Jump Grid */
+.zero-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+}
+
+.zero-grid button {
+  padding: 8px 6px;
+  font-size: 9.5px;
+  letter-spacing: 0.08em;
+  border: 1px solid var(--line-light);
+  background: #ffffff;
+  color: var(--ink);
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.zero-grid button:hover,
+.zero-grid button.is-active {
+  border-color: var(--klein);
+  background: var(--klein);
+  color: #ffffff;
+}
+
+/* Dark Atlas Mode Switch & Presets */
+.atlas-mode-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.atlas-mode-grid button {
+  padding: 10px 8px;
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  border: 1px solid var(--line-dark);
+  background: transparent;
+  color: var(--ink-light);
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.atlas-mode-grid button:hover,
+.atlas-mode-grid button.is-active {
+  border-color: var(--klein-bright);
+  background: var(--klein);
+  color: #ffffff;
+}
+
+.fourier-presets button.is-active {
+  border-color: var(--klein-bright);
+  background: var(--klein);
+  color: #ffffff;
+}
+
+/* Strictly preserve pinned horizontal corridor for desktop mouse windows >= 768px */
+@media (max-width: 767px), (min-width: 768px) and (max-width: 1023px) and (pointer: coarse) {
+  .frontiers-page .gallery-runway {
+    height: auto !important;
+  }
+}
+
+@media (max-width: 767px) {
+  .frontiers-page #frontiers-hero-canvas {
+    width: min(390px, 90vw);
+    height: min(360px, 46dvh);
+  }
+}
