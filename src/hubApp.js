@@ -123,6 +123,51 @@ document.querySelectorAll('[data-scroll-to]').forEach((btn) => {
 });
 
 // =========================================================================
+// 3.5 Double-Sided Architectural Hall Cards (White Front -> Obsidian Back)
+// =========================================================================
+const hallCards = Array.from(document.querySelectorAll('[data-hall-card]'));
+
+function closeAllHallCards(except = null) {
+  hallCards.forEach((card) => {
+    if (card !== except) card.classList.remove('is-flipped');
+  });
+}
+
+hallCards.forEach((card) => {
+  card.addEventListener('click', (e) => {
+    // Let direct links inside front/back navigate normally
+    if (e.target.closest('a[href]')) return;
+
+    // Explicit "FLIP FRONT" button on obsidian back
+    if (e.target.closest('[data-flip-close]')) {
+      card.classList.remove('is-flipped');
+      return;
+    }
+
+    // Toggle flip with single-focus accordion discipline
+    const willFlip = !card.classList.contains('is-flipped');
+    closeAllHallCards(willFlip ? card : null);
+    card.classList.toggle('is-flipped', willFlip);
+  });
+
+  card.addEventListener('keydown', (e) => {
+    if (e.target !== card) return;
+    if (e.key === 'Enter' || e.key === ' ') {
+      e.preventDefault();
+      const willFlip = !card.classList.contains('is-flipped');
+      closeAllHallCards(willFlip ? card : null);
+      card.classList.toggle('is-flipped', willFlip);
+    }
+  });
+});
+
+window.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape') {
+    closeAllHallCards();
+  }
+});
+
+// =========================================================================
 // 4. Cached Layout Metrics & 120fps Scroll Choreography
 // =========================================================================
 const hudHeader = document.querySelector('.hud-header');

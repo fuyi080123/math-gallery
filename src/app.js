@@ -609,7 +609,10 @@ window.addEventListener(
   'load',
   () => {
     cacheLayoutMetrics();
-    if (window.location.hash && document.querySelector(window.location.hash)) {
+    const plateMatch = window.location.hash.match(/^#plate=(\d+)$/);
+    if (plateMatch) {
+      setTimeout(() => jumpToPlate(parseInt(plateMatch[1], 10)), 110);
+    } else if (window.location.hash && document.querySelector(window.location.hash)) {
       setTimeout(() => scrollEngine.scrollTo(window.location.hash), 80);
     }
   },

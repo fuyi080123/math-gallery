@@ -195,114 +195,292 @@
         </div>
 
         <div class="hall-grid">
-          <!-- VOL. 01: LINEAR ALGEBRA -->
-          <a href="./linear.html" class="hall-card">
-            <div class="hall-card-top mono">
-              <span class="hall-vol-tag">VOL. 01 · OPEN</span>
-              <span>6 PLATES + LAB</span>
-            </div>
-            <div class="hall-blueprint" aria-hidden="true">
-              <svg viewBox="0 0 360 150" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <g stroke="rgba(11,14,21,0.09)" stroke-width="1">
-                  <path d="M40 135 L140 15 M90 135 L190 15 M140 135 L240 15 M190 135 L290 15 M240 135 L340 15" />
-                  <path d="M25 115 L335 75 M25 80 L335 40 M25 45 L335 5" />
-                </g>
-                <polygon points="150,95 235,84 265,42 180,53" fill="rgba(0,47,167,0.12)" stroke="#002FA7" stroke-width="1.2" />
-                <line x1="150" y1="95" x2="235" y2="84" stroke="#002FA7" stroke-width="2.4" />
-                <circle cx="235" cy="84" r="4.5" fill="#ffffff" stroke="#002FA7" stroke-width="2" />
-                <line x1="150" y1="95" x2="180" y2="53" stroke="#C42847" stroke-width="2.4" />
-                <circle cx="180" cy="53" r="4.5" fill="#ffffff" stroke="#C42847" stroke-width="2" />
-                <circle cx="150" cy="95" r="3" fill="#0B0E15" />
-              </svg>
-            </div>
-            <div class="hall-card-body">
-              <h3 class="hall-title serif">线性代数的几何本质<br /><em>Linear Algebra</em></h3>
-              <p class="hall-desc">
-                拖拽基向量 î 与 ĵ，直观感受张成空间、矩阵变换、行列式面积缩放与翻转、特征向量不动轴、非交换组合及 3D 晶格降维坍缩。
-              </p>
-            </div>
-            <div class="hall-card-foot mono">
-              <span class="hall-specs">ℝ² → ℝ³ · TRANSFORM LAB</span>
-              <span class="hall-enter">ENTER HALL →</span>
-            </div>
-          </a>
+          <!-- VOL. 01: LINEAR ALGEBRA (WHITE FRONT -> OBSIDIAN DIRECTORY BACK) -->
+          <div class="hall-card-scene" data-hall-card tabindex="0" role="group" aria-label="VOL. 01 线性代数的几何本质">
+            <div class="hall-card-flipper">
+              <!-- FRONT: PURE ARCHITECTURAL WHITE -->
+              <div class="hall-face hall-front hall-card">
+                <div class="hall-card-top mono">
+                  <span class="hall-vol-tag">VOL. 01 · OPEN</span>
+                  <span>6 PLATES + LAB</span>
+                </div>
+                <div class="hall-blueprint" aria-hidden="true">
+                  <svg viewBox="0 0 360 150" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <g stroke="rgba(11,14,21,0.09)" stroke-width="1">
+                      <path d="M40 135 L140 15 M90 135 L190 15 M140 135 L240 15 M190 135 L290 15 M240 135 L340 15" />
+                      <path d="M25 115 L335 75 M25 80 L335 40 M25 45 L335 5" />
+                    </g>
+                    <polygon points="150,95 235,84 265,42 180,53" fill="rgba(0,47,167,0.12)" stroke="#002FA7" stroke-width="1.2" />
+                    <line x1="150" y1="95" x2="235" y2="84" stroke="#002FA7" stroke-width="2.4" />
+                    <circle cx="235" cy="84" r="4.5" fill="#ffffff" stroke="#002FA7" stroke-width="2" />
+                    <line x1="150" y1="95" x2="180" y2="53" stroke="#C42847" stroke-width="2.4" />
+                    <circle cx="180" cy="53" r="4.5" fill="#ffffff" stroke="#C42847" stroke-width="2" />
+                    <circle cx="150" cy="95" r="3" fill="#0B0E15" />
+                  </svg>
+                </div>
+                <div class="hall-card-body">
+                  <h3 class="hall-title serif">线性代数的几何本质<br /><em>Linear Algebra</em></h3>
+                  <p class="hall-desc">
+                    拖拽基向量 î 与 ĵ，直观感受张成空间、矩阵变换、行列式面积缩放与翻转、特征向量不动轴、非交换组合及 3D 晶格降维坍缩。
+                  </p>
+                </div>
+                <div class="hall-card-foot mono">
+                  <span class="hall-flip-cue">CLICK TO INSPECT EXHIBITS ↻</span>
+                  <a href="./linear.html" class="hall-enter">ENTER HALL →</a>
+                </div>
+              </div>
 
-          <!-- VOL. 02: MATHEMATICAL ANALYSIS (CALCULUS + ODE FLOW + FOURIER HARMONICS) -->
-          <a href="./analysis.html" class="hall-card">
-            <div class="hall-card-top mono">
-              <span class="hall-vol-tag">VOL. 02 · OPEN</span>
-              <span>10 PLATES + 3 LABS</span>
+              <!-- BACK: DEEP OBSIDIAN INTERACTIVE DIRECTORY -->
+              <div class="hall-face hall-back">
+                <div class="hall-back-top mono">
+                  <span class="hall-vol-tag">VOL. 01 · EXHIBITION INDEX</span>
+                  <button type="button" class="hall-flip-btn mono" data-flip-close>← FLIP FRONT</button>
+                </div>
+                <div class="hall-back-head">
+                  <h3 class="hall-back-title serif">线性代数 · <em>直达馆内展板</em></h3>
+                </div>
+                <div class="hall-dossier-grid">
+                  <a href="./linear.html#plate=0" class="hall-dossier-item">
+                    <span class="mono dossier-idx">01</span>
+                    <span class="dossier-name">空间的编织 · Basis &amp; Span</span>
+                    <span class="mono dossier-arrow">→</span>
+                  </a>
+                  <a href="./linear.html#plate=1" class="hall-dossier-item">
+                    <span class="mono dossier-idx">02</span>
+                    <span class="dossier-name">矩阵即落点 · Matrix as Map</span>
+                    <span class="mono dossier-arrow">→</span>
+                  </a>
+                  <a href="./linear.html#plate=2" class="hall-dossier-item">
+                    <span class="mono dossier-idx">03</span>
+                    <span class="dossier-name">行列式的呼吸 · Determinant</span>
+                    <span class="mono dossier-arrow">→</span>
+                  </a>
+                  <a href="./linear.html#plate=3" class="hall-dossier-item">
+                    <span class="mono dossier-idx">04</span>
+                    <span class="dossier-name">不动之轴 · Eigenvectors</span>
+                    <span class="mono dossier-arrow">→</span>
+                  </a>
+                  <a href="./linear.html#plate=4" class="hall-dossier-item">
+                    <span class="mono dossier-idx">05</span>
+                    <span class="dossier-name">非交换舞步 · AB ≠ BA</span>
+                    <span class="mono dossier-arrow">→</span>
+                  </a>
+                  <a href="./linear.html#plate=5" class="hall-dossier-item">
+                    <span class="mono dossier-idx">06</span>
+                    <span class="dossier-name">三维降维打击 · 3D Rank</span>
+                    <span class="mono dossier-arrow">→</span>
+                  </a>
+                  <a href="./linear.html#sandbox" class="hall-dossier-item is-lab">
+                    <span class="mono dossier-idx">LAB</span>
+                    <span class="dossier-name">Transform Lab · 自由矩阵与图像投影实验台</span>
+                    <span class="mono dossier-arrow">→</span>
+                  </a>
+                </div>
+                <div class="hall-back-foot mono">
+                  <span>7 INTERACTIVE STATIONS</span>
+                  <a href="./linear.html" class="hall-enter-dark">ENTER FULL HALL →</a>
+                </div>
+              </div>
             </div>
-            <div class="hall-blueprint" aria-hidden="true">
-              <svg viewBox="0 0 360 150" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <line x1="20" y1="118" x2="340" y2="118" stroke="rgba(11,14,21,0.16)" stroke-width="1" />
-                <!-- Riemann integral rectangles -->
-                <g fill="rgba(0,47,167,0.12)" stroke="rgba(0,47,167,0.34)" stroke-width="0.9">
-                  <rect x="34" y="92" width="18" height="26" />
-                  <rect x="52" y="76" width="18" height="42" />
-                  <rect x="70" y="60" width="18" height="58" />
-                  <rect x="88" y="48" width="18" height="70" />
-                  <rect x="106" y="44" width="18" height="74" />
-                </g>
-                <!-- Smooth curve & instantaneous tangent -->
-                <path d="M24 112 C68 104, 92 40, 134 45 C172 50, 192 92, 226 62" stroke="#0B0E15" stroke-width="2" />
-                <line x1="88" y1="68" x2="188" y2="30" stroke="#002FA7" stroke-width="1.8" />
-                <circle cx="138" cy="49" r="4.2" fill="#ffffff" stroke="#002FA7" stroke-width="2" />
-                <!-- Harmonic Fourier epicycles on right side -->
-                <circle cx="278" cy="72" r="38" stroke="rgba(0,47,167,0.35)" stroke-width="1.15" />
-                <line x1="278" y1="72" x2="306" y2="48" stroke="#002FA7" stroke-width="1.3" />
-                <circle cx="306" cy="48" r="16" stroke="rgba(196,40,71,0.52)" stroke-width="1.1" />
-                <line x1="306" y1="48" x2="319" y2="57" stroke="#C42847" stroke-width="1.2" />
-                <circle cx="319" cy="57" r="3.2" fill="#002FA7" />
-              </svg>
-            </div>
-            <div class="hall-card-body">
-              <h3 class="hall-title serif">分析之境 · 连续、流变与谐波<br /><em>Mathematical Analysis</em></h3>
-              <p class="hall-desc">
-                统一微积分 1:1 书面×现实双镜展廊、Flux Lab 自由实验台、微分方程 Phase Flow 相空间流场，以及支持自由手绘的傅里叶圆周之舞（DFT）。
-              </p>
-            </div>
-            <div class="hall-card-foot mono">
-              <span class="hall-specs">CALCULUS · PHASE FLOW · FOURIER</span>
-              <span class="hall-enter">ENTER HALL →</span>
-            </div>
-          </a>
+          </div>
 
-          <!-- VOL. 03: STOCHASTIC ORDER (FULL-WIDTH DARK OBSIDIAN GRAND HALL) -->
-          <a href="./probability.html" class="hall-card is-dark is-wide">
-            <div class="hall-wide-main">
-              <div class="hall-card-top mono">
-                <span class="hall-vol-tag">VOL. 03 · OPEN</span>
-                <span>6 PLATES + 2 LABS · APPLIED STATISTICS</span>
+          <!-- VOL. 02: MATHEMATICAL ANALYSIS (WHITE FRONT -> OBSIDIAN DIRECTORY BACK) -->
+          <div class="hall-card-scene" data-hall-card tabindex="0" role="group" aria-label="VOL. 02 分析之境">
+            <div class="hall-card-flipper">
+              <!-- FRONT: PURE ARCHITECTURAL WHITE -->
+              <div class="hall-face hall-front hall-card">
+                <div class="hall-card-top mono">
+                  <span class="hall-vol-tag">VOL. 02 · OPEN</span>
+                  <span>10 PLATES + 3 LABS</span>
+                </div>
+                <div class="hall-blueprint" aria-hidden="true">
+                  <svg viewBox="0 0 360 150" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <line x1="20" y1="118" x2="340" y2="118" stroke="rgba(11,14,21,0.16)" stroke-width="1" />
+                    <g fill="rgba(0,47,167,0.12)" stroke="rgba(0,47,167,0.34)" stroke-width="0.9">
+                      <rect x="34" y="92" width="18" height="26" />
+                      <rect x="52" y="76" width="18" height="42" />
+                      <rect x="70" y="60" width="18" height="58" />
+                      <rect x="88" y="48" width="18" height="70" />
+                      <rect x="106" y="44" width="18" height="74" />
+                    </g>
+                    <path d="M24 112 C68 104, 92 40, 134 45 C172 50, 192 92, 226 62" stroke="#0B0E15" stroke-width="2" />
+                    <line x1="88" y1="68" x2="188" y2="30" stroke="#002FA7" stroke-width="1.8" />
+                    <circle cx="138" cy="49" r="4.2" fill="#ffffff" stroke="#002FA7" stroke-width="2" />
+                    <circle cx="278" cy="72" r="38" stroke="rgba(0,47,167,0.35)" stroke-width="1.15" />
+                    <line x1="278" y1="72" x2="306" y2="48" stroke="#002FA7" stroke-width="1.3" />
+                    <circle cx="306" cy="48" r="16" stroke="rgba(196,40,71,0.52)" stroke-width="1.1" />
+                    <line x1="306" y1="48" x2="319" y2="57" stroke="#C42847" stroke-width="1.2" />
+                    <circle cx="319" cy="57" r="3.2" fill="#002FA7" />
+                  </svg>
+                </div>
+                <div class="hall-card-body">
+                  <h3 class="hall-title serif">分析之境 · 连续、流变与谐波<br /><em>Mathematical Analysis</em></h3>
+                  <p class="hall-desc">
+                    统一微积分 1:1 书面×现实双镜展廊、Flux Lab 自由实验台、微分方程 Phase Flow 相空间流场，以及支持自由手绘的傅里叶圆周之舞（DFT）。
+                  </p>
+                </div>
+                <div class="hall-card-foot mono">
+                  <span class="hall-flip-cue">CLICK TO INSPECT EXHIBITS ↻</span>
+                  <a href="./analysis.html" class="hall-enter">ENTER HALL →</a>
+                </div>
               </div>
-              <div class="hall-card-body" style="margin-top:18px;">
-                <h3 class="hall-title serif">偶然的秩序 · 概率论与统计推断<br /><em>Stochastic Order</em></h3>
-                <p class="hall-desc">
-                  大数收敛、中心极限定理炼金术、贝叶斯面积裁剪、最小二乘残差正方形、95% 置信区间抽样、蒙特卡洛求 π，外加四大分布卡尺实验台与布朗运动 / 马尔可夫稳态暗馆。
-                </p>
-              </div>
-              <div class="hall-card-foot mono">
-                <span class="hall-specs">LLN · CLT · BAYES · OLS · CI · MARKOV</span>
-                <span class="hall-enter">ENTER HALL →</span>
+
+              <!-- BACK: DEEP OBSIDIAN INTERACTIVE DIRECTORY -->
+              <div class="hall-face hall-back">
+                <div class="hall-back-top mono">
+                  <span class="hall-vol-tag">VOL. 02 · EXHIBITION INDEX</span>
+                  <button type="button" class="hall-flip-btn mono" data-flip-close>← FLIP FRONT</button>
+                </div>
+                <div class="hall-back-head">
+                  <h3 class="hall-back-title serif">分析之境 · <em>微积分与谐波直达</em></h3>
+                </div>
+                <div class="hall-dossier-grid">
+                  <a href="./analysis.html#plate=0" class="hall-dossier-item">
+                    <span class="mono dossier-idx">01</span>
+                    <span class="dossier-name">极限切线 × 高速测速 (1:1)</span>
+                    <span class="mono dossier-arrow">→</span>
+                  </a>
+                  <a href="./analysis.html#plate=2" class="hall-dossier-item">
+                    <span class="mono dossier-idx">02</span>
+                    <span class="dossier-name">极值优化 × 330mL 易拉罐</span>
+                    <span class="mono dossier-arrow">→</span>
+                  </a>
+                  <a href="./analysis.html#plate=4" class="hall-dossier-item">
+                    <span class="mono dossier-idx">03</span>
+                    <span class="dossier-name">黎曼积分 × 行车里程累积</span>
+                    <span class="mono dossier-arrow">→</span>
+                  </a>
+                  <a href="./analysis.html#plate=6" class="hall-dossier-item">
+                    <span class="mono dossier-idx">04</span>
+                    <span class="dossier-name">微积分基本定理 × 水库洪峰</span>
+                    <span class="mono dossier-arrow">→</span>
+                  </a>
+                  <a href="./analysis.html#plate=8" class="hall-dossier-item">
+                    <span class="mono dossier-idx">05</span>
+                    <span class="dossier-name">泰勒展开 × 自动驾驶弯道</span>
+                    <span class="mono dossier-arrow">→</span>
+                  </a>
+                  <a href="./analysis.html#sandbox" class="hall-dossier-item">
+                    <span class="mono dossier-idx">LAB</span>
+                    <span class="dossier-name">Flux Lab · 自由微积分实验台</span>
+                    <span class="mono dossier-arrow">→</span>
+                  </a>
+                  <a href="./analysis.html#phase-flow" class="hall-dossier-item">
+                    <span class="mono dossier-idx">ODE</span>
+                    <span class="dossier-name">Phase Flow · 微分方程流场馆</span>
+                    <span class="mono dossier-arrow">→</span>
+                  </a>
+                  <a href="./analysis.html#fourier" class="hall-dossier-item is-highlight">
+                    <span class="mono dossier-idx">DFT</span>
+                    <span class="dossier-name">Fourier Epicycles · 傅里叶圆周之舞</span>
+                    <span class="mono dossier-arrow">→</span>
+                  </a>
+                </div>
+                <div class="hall-back-foot mono">
+                  <span>10 TWIN PLATES · 3 LABS</span>
+                  <a href="./analysis.html" class="hall-enter-dark">ENTER FULL HALL →</a>
+                </div>
               </div>
             </div>
-            <div class="hall-blueprint hall-wide-blueprint" aria-hidden="true">
-              <svg viewBox="0 0 360 150" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <line x1="20" y1="122" x2="340" y2="122" stroke="rgba(243,244,246,0.16)" stroke-width="1" />
-                <line x1="180" y1="14" x2="180" y2="122" stroke="rgba(59,123,255,0.42)" stroke-width="1" stroke-dasharray="4 4" />
-                <path d="M24 122 C84 122, 118 22, 180 22 C242 22, 276 122, 336 122" fill="rgba(37,88,255,0.18)" stroke="#2558FF" stroke-width="2.2" />
-                <path d="M126 122 L126 62 C145 34, 162 22, 180 22 C198 22, 215 34, 234 62 L234 122 Z" fill="rgba(59,123,255,0.28)" />
-                <line x1="126" y1="28" x2="126" y2="122" stroke="#9EC0FF" stroke-width="1.3" />
-                <line x1="234" y1="28" x2="234" y2="122" stroke="#9EC0FF" stroke-width="1.3" />
-                <circle cx="126" cy="64" r="4" fill="#ffffff" stroke="#2558FF" stroke-width="1.8" />
-                <circle cx="234" cy="64" r="4" fill="#ffffff" stroke="#2558FF" stroke-width="1.8" />
-                <g fill="#ffffff" opacity="0.65">
-                  <circle cx="155" cy="96" r="2" /><circle cx="172" cy="78" r="2.2" /><circle cx="191" cy="84" r="2" />
-                  <circle cx="208" cy="102" r="1.8" /><circle cx="164" cy="54" r="2" /><circle cx="198" cy="61" r="2" />
-                </g>
-              </svg>
+          </div>
+
+          <!-- VOL. 03: STOCHASTIC ORDER (UNIFIED WHITE FRONT -> FULL-WIDTH OBSIDIAN DIRECTORY BACK) -->
+          <div class="hall-card-scene is-wide" data-hall-card tabindex="0" role="group" aria-label="VOL. 03 偶然的秩序">
+            <div class="hall-card-flipper">
+              <!-- FRONT: PURE ARCHITECTURAL WHITE (MATCHES VOL. 01 & VOL. 02) -->
+              <div class="hall-face hall-front hall-card is-wide-face">
+                <div class="hall-wide-main">
+                  <div class="hall-card-top mono">
+                    <span class="hall-vol-tag">VOL. 03 · OPEN</span>
+                    <span>6 PLATES + 2 LABS · APPLIED STATISTICS</span>
+                  </div>
+                  <div class="hall-card-body" style="margin-top:18px;">
+                    <h3 class="hall-title serif">偶然的秩序 · 概率论与统计推断<br /><em>Stochastic Order</em></h3>
+                    <p class="hall-desc">
+                      大数收敛、中心极限定理炼金术、贝叶斯面积裁剪、最小二乘残差正方形、95% 置信区间抽样、蒙特卡洛求 π，外加四大分布卡尺实验台与布朗运动 / 马尔可夫稳态暗馆。
+                    </p>
+                  </div>
+                  <div class="hall-card-foot mono">
+                    <span class="hall-flip-cue">CLICK TO INSPECT EXHIBITS ↻</span>
+                    <a href="./probability.html" class="hall-enter">ENTER HALL →</a>
+                  </div>
+                </div>
+                <div class="hall-blueprint hall-wide-blueprint" aria-hidden="true">
+                  <svg viewBox="0 0 360 150" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <line x1="20" y1="122" x2="340" y2="122" stroke="rgba(11,14,21,0.18)" stroke-width="1" />
+                    <line x1="180" y1="14" x2="180" y2="122" stroke="rgba(0,47,167,0.36)" stroke-width="1" stroke-dasharray="4 4" />
+                    <path d="M24 122 C84 122, 118 22, 180 22 C242 22, 276 122, 336 122" fill="rgba(0,47,167,0.07)" stroke="#0B0E15" stroke-width="2" />
+                    <path d="M126 122 L126 62 C145 34, 162 22, 180 22 C198 22, 215 34, 234 62 L234 122 Z" fill="rgba(0,47,167,0.18)" />
+                    <line x1="126" y1="24" x2="126" y2="122" stroke="#002FA7" stroke-width="1.6" />
+                    <line x1="234" y1="24" x2="234" y2="122" stroke="#002FA7" stroke-width="1.6" />
+                    <circle cx="126" cy="64" r="4.5" fill="#ffffff" stroke="#002FA7" stroke-width="2" />
+                    <circle cx="234" cy="64" r="4.5" fill="#ffffff" stroke="#002FA7" stroke-width="2" />
+                    <g fill="#C42847" opacity="0.72">
+                      <circle cx="155" cy="96" r="2.2" /><circle cx="172" cy="78" r="2.4" /><circle cx="191" cy="84" r="2.2" />
+                      <circle cx="208" cy="102" r="2" /><circle cx="164" cy="54" r="2.2" /><circle cx="198" cy="61" r="2.2" />
+                    </g>
+                  </svg>
+                </div>
+              </div>
+
+              <!-- BACK: DEEP OBSIDIAN WIDE INTERACTIVE DIRECTORY -->
+              <div class="hall-face hall-back is-wide-back">
+                <div class="hall-back-top mono">
+                  <span class="hall-vol-tag">VOL. 03 · APPLIED STATISTICS INDEX</span>
+                  <button type="button" class="hall-flip-btn mono" data-flip-close>← FLIP FRONT</button>
+                </div>
+                <div class="hall-back-head">
+                  <h3 class="hall-back-title serif">偶然的秩序 · <em>概率统计闯关与实验直达</em></h3>
+                </div>
+                <div class="hall-dossier-grid is-wide-grid">
+                  <a href="./probability.html#plate=0" class="hall-dossier-item">
+                    <span class="mono dossier-idx">01</span>
+                    <span class="dossier-name">大数的收敛 · Law of Large Numbers</span>
+                    <span class="mono dossier-arrow">→</span>
+                  </a>
+                  <a href="./probability.html#plate=1" class="hall-dossier-item">
+                    <span class="mono dossier-idx">02</span>
+                    <span class="dossier-name">中心极限定理 · Alchemy of the Bell</span>
+                    <span class="mono dossier-arrow">→</span>
+                  </a>
+                  <a href="./probability.html#plate=2" class="hall-dossier-item">
+                    <span class="mono dossier-idx">03</span>
+                    <span class="dossier-name">贝叶斯的裁剪 · Updating Reality</span>
+                    <span class="mono dossier-arrow">→</span>
+                  </a>
+                  <a href="./probability.html#plate=3" class="hall-dossier-item">
+                    <span class="mono dossier-idx">04</span>
+                    <span class="dossier-name">最小二乘平衡 · Ordinary Least Squares</span>
+                    <span class="mono dossier-arrow">→</span>
+                  </a>
+                  <a href="./probability.html#plate=4" class="hall-dossier-item">
+                    <span class="mono dossier-idx">05</span>
+                    <span class="dossier-name">95% 置信区间的真相 · Confidence</span>
+                    <span class="mono dossier-arrow">→</span>
+                  </a>
+                  <a href="./probability.html#plate=5" class="hall-dossier-item">
+                    <span class="mono dossier-idx">06</span>
+                    <span class="dossier-name">蒙特卡洛几何求 π · Monte Carlo π</span>
+                    <span class="mono dossier-arrow">→</span>
+                  </a>
+                  <a href="./probability.html#sandbox" class="hall-dossier-item is-highlight">
+                    <span class="mono dossier-idx">LAB</span>
+                    <span class="dossier-name">Distribution Lab · 四大分布卡尺实验台</span>
+                    <span class="mono dossier-arrow">→</span>
+                  </a>
+                  <a href="./probability.html#markov" class="hall-dossier-item is-highlight">
+                    <span class="mono dossier-idx">FLOW</span>
+                    <span class="dossier-name">Brownian &amp; Markov · 布朗运动与马尔可夫稳态</span>
+                    <span class="mono dossier-arrow">→</span>
+                  </a>
+                </div>
+                <div class="hall-back-foot mono">
+                  <span>6 CALIBRATIONS · 2 INTERACTIVE LABS</span>
+                  <a href="./probability.html" class="hall-enter-dark">ENTER FULL HALL →</a>
+                </div>
+              </div>
             </div>
-          </a>
+          </div>
         </div>
       </div>
     </section>

@@ -46,11 +46,49 @@
   color: var(--ink-muted);
 }
 
-/* Swiss Architectural Exhibition Hall Cards */
+/* Swiss Architectural 3D Double-Sided Exhibition Hall Cards (White Front -> Obsidian Back) */
 .hall-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: clamp(20px, 2.6vw, 34px);
+}
+
+.hall-card-scene {
+  perspective: 1800px;
+  cursor: pointer;
+  outline: none;
+}
+
+.hall-card-scene.is-wide {
+  grid-column: 1 / -1;
+}
+
+.hall-card-flipper {
+  position: relative;
+  display: grid;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  transition: transform 0.76s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+
+.hall-card-scene.is-flipped .hall-card-flipper {
+  transform: rotateY(180deg);
+}
+
+.hall-face {
+  grid-area: 1 / 1;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.hall-front {
+  z-index: 2;
+}
+
+.hall-card-scene.is-flipped .hall-front {
+  pointer-events: none;
 }
 
 .hall-card {
@@ -58,60 +96,216 @@
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  min-height: 440px;
-  padding: clamp(24px, 3vw, 38px);
+  min-height: 460px;
+  padding: clamp(24px, 3vw, 36px);
   background: var(--bg-surface);
   border: 1px solid var(--line-light);
   color: var(--ink);
   text-decoration: none;
   overflow: hidden;
-  contain: layout style paint;
   box-shadow: 0 20px 48px rgba(11, 14, 21, 0.05);
   transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.3s ease, box-shadow 0.35s ease;
 }
 
-@media (hover: hover) {
-  a.hall-card:hover {
-    transform: translateY(-4px);
-    border-color: rgba(0, 47, 167, 0.55);
-    box-shadow: 0 28px 64px rgba(0, 47, 167, 0.12);
-  }
-  a.hall-card:hover .hall-enter {
-    background: var(--klein);
-    border-color: var(--klein);
-    color: #ffffff;
-  }
-  a.hall-card.is-dark:hover {
-    border-color: var(--klein-bright);
-    box-shadow: 0 28px 64px rgba(37, 88, 255, 0.22);
-  }
-  a.hall-card.is-dark:hover .hall-enter {
-    background: var(--klein-bright);
-    border-color: var(--klein-bright);
-    color: #ffffff;
-  }
-}
-
-.hall-card.is-dark {
-  background: var(--bg-dark);
-  color: var(--ink-light);
-  border-color: var(--line-dark);
-}
-
-.hall-card.is-upcoming {
-  opacity: 0.78;
-  background: rgba(243, 244, 246, 0.85);
-  border-style: dashed;
-  cursor: default;
-}
-
-.hall-card.is-wide {
-  grid-column: 1 / -1;
-  min-height: 220px;
+.hall-card.is-wide-face {
+  min-height: 290px;
   display: grid;
   grid-template-columns: 1.35fr 0.9fr;
   gap: clamp(20px, 3vw, 44px);
   align-items: center;
+}
+
+@media (hover: hover) {
+  .hall-card-scene:not(.is-flipped):hover .hall-front {
+    transform: translateY(-4px);
+    border-color: rgba(0, 47, 167, 0.52);
+    box-shadow: 0 28px 64px rgba(0, 47, 167, 0.12);
+  }
+  .hall-card-scene:not(.is-flipped):hover .hall-flip-cue {
+    color: var(--klein);
+  }
+  .hall-enter:hover {
+    background: var(--klein);
+    border-color: var(--klein);
+    color: #ffffff;
+  }
+}
+
+.hall-card-scene:focus-visible .hall-front {
+  border-color: var(--klein);
+  box-shadow: 0 0 0 2px rgba(0, 47, 167, 0.28);
+}
+
+.hall-flip-cue {
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  color: var(--ink-muted);
+  transition: color 0.25s ease;
+}
+
+/* Deep Obsidian Back Face (Interactive Exhibition Directory) */
+.hall-back {
+  transform: rotateY(180deg);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: clamp(22px, 2.8vw, 34px);
+  background: var(--bg-dark);
+  color: var(--ink-light);
+  border: 1px solid rgba(37, 88, 255, 0.42);
+  box-shadow: 0 28px 64px rgba(0, 47, 167, 0.22);
+  cursor: default;
+}
+
+.hall-back-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+.hall-back-top .hall-vol-tag {
+  background: var(--klein-bright);
+}
+
+.hall-flip-btn {
+  padding: 6px 12px;
+  border: 1px solid var(--line-dark);
+  background: transparent;
+  color: var(--ink-light-muted);
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  cursor: pointer;
+  transition: border-color 0.2s ease, color 0.2s ease, background 0.2s ease;
+}
+
+@media (hover: hover) {
+  .hall-flip-btn:hover {
+    border-color: var(--klein-bright);
+    color: #ffffff;
+    background: rgba(37, 88, 255, 0.2);
+  }
+}
+
+.hall-back-head {
+  margin: 16px 0 14px;
+}
+
+.hall-back-title {
+  margin: 0;
+  font-size: clamp(1.45rem, 2.2vw, 1.95rem);
+  font-weight: 400;
+  line-height: 1.15;
+  color: #ffffff;
+}
+
+.hall-back-title em {
+  color: var(--klein-bright);
+  font-style: italic;
+}
+
+.hall-dossier-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  margin-bottom: auto;
+}
+
+.hall-dossier-grid.is-wide-grid {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.hall-dossier-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border: 1px solid var(--line-dark);
+  background: rgba(255, 255, 255, 0.025);
+  color: var(--ink-light);
+  text-decoration: none;
+  transition: border-color 0.22s ease, background 0.22s ease, transform 0.22s ease;
+}
+
+.hall-dossier-item.is-lab {
+  grid-column: 1 / -1;
+  border-color: rgba(37, 88, 255, 0.36);
+  background: rgba(0, 47, 167, 0.16);
+}
+
+.hall-dossier-item.is-highlight {
+  border-color: rgba(37, 88, 255, 0.42);
+  background: rgba(0, 47, 167, 0.18);
+}
+
+@media (hover: hover) {
+  .hall-dossier-item:hover {
+    border-color: var(--klein-bright);
+    background: rgba(37, 88, 255, 0.24);
+    transform: translateX(3px);
+  }
+  .hall-dossier-item:hover .dossier-arrow {
+    color: #ffffff;
+    transform: translateX(3px);
+  }
+}
+
+.dossier-idx {
+  font-size: 9.5px;
+  letter-spacing: 0.14em;
+  color: var(--klein-bright);
+  flex-shrink: 0;
+  min-width: 28px;
+}
+
+.dossier-name {
+  flex: 1;
+  font-size: 12px;
+  line-height: 1.35;
+  color: var(--ink-light);
+  min-width: 0;
+}
+
+.dossier-arrow {
+  font-size: 11px;
+  color: var(--ink-light-muted);
+  flex-shrink: 0;
+  transition: transform 0.2s ease, color 0.2s ease;
+}
+
+.hall-back-foot {
+  margin-top: 18px;
+  padding-top: 14px;
+  border-top: 1px solid var(--line-dark);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  color: var(--ink-light-muted);
+}
+
+.hall-enter-dark {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 15px;
+  background: var(--klein-bright);
+  border: 1px solid var(--klein-bright);
+  color: #ffffff;
+  text-decoration: none;
+  font-size: 10px;
+  letter-spacing: 0.16em;
+  white-space: nowrap;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+@media (hover: hover) {
+  .hall-enter-dark:hover {
+    background: #3a6bff;
+    transform: translateY(-1px);
+  }
 }
 
 .hall-wide-main {
@@ -123,7 +317,7 @@
 
 .hall-wide-blueprint {
   margin: 0;
-  height: 165px;
+  height: 195px;
 }
 
 .hall-card-top {
@@ -255,6 +449,7 @@
   font-size: 10px;
   letter-spacing: 0.16em;
   color: var(--ink);
+  text-decoration: none;
   white-space: nowrap;
   transition: all 0.25s ease;
 }
@@ -327,8 +522,11 @@
   .hall-grid {
     grid-template-columns: 1fr;
   }
-  .hall-card.is-wide {
+  .hall-card.is-wide-face {
     grid-template-columns: 1fr;
+  }
+  .hall-dossier-grid.is-wide-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
@@ -435,9 +633,21 @@
   .hub-halls {
     padding: 52px 14px 64px;
   }
-  .hall-card {
+  .hall-card,
+  .hall-back {
     min-height: auto;
     padding: 20px 18px;
+  }
+  .hall-dossier-grid,
+  .hall-dossier-grid.is-wide-grid {
+    grid-template-columns: 1fr;
+  }
+  .hall-dossier-item {
+    min-height: 42px;
+  }
+  .hall-flip-btn,
+  .hall-enter-dark {
+    min-height: 40px;
   }
   .hall-blueprint {
     height: 150px;
