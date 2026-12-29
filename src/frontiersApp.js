@@ -1,7 +1,7 @@
 import { DampedScrollEngine } from './scrollEngine.js';
 import { ContourField } from './contourField.js';
 import { SoundEngine } from './soundEngine.js';
-import { TopologyHero } from './topologyHero.js';
+import { FrontiersHero } from './frontiersHeroAstrolabe.js';
 import {
   RiemannPlateCanvas,
   PvsNPPlateCanvas,
@@ -23,10 +23,12 @@ function runPreloader() {
   const countEl = document.getElementById('preloader-count');
   const fillEl = document.getElementById('preloader-fill');
   const zetaEl = document.getElementById('preloader-zeta');
+  const bars = Array.from(document.querySelectorAll('#sanctuary-bars .sanctuary-bar'));
   if (!preloader) return;
 
+  const romans = ['I', 'II', 'III · ✓', 'IV', 'V', 'VI', 'VII'];
   const start = performance.now();
-  const duration = 900;
+  const duration = 980;
 
   const tick = (now) => {
     const t = Math.min(1, (now - start) / duration);
@@ -34,7 +36,9 @@ function runPreloader() {
     const pct = Math.round(progress * 100);
     if (countEl) countEl.textContent = String(pct).padStart(3, '0');
     if (fillEl) fillEl.style.width = `${pct}%`;
-    if (zetaEl) zetaEl.textContent = `ζ(½ + ${(14.1347 * progress).toFixed(2)}i) → 0`;
+    const litCount = Math.min(7, Math.floor(progress * 7.4));
+    bars.forEach((b, idx) => b.classList.toggle('is-lit', idx < litCount));
+    if (zetaEl && litCount > 0) zetaEl.textContent = `PEAK ${romans[litCount - 1]} / VII`;
 
     if (t < 1) {
       requestAnimationFrame(tick);
@@ -52,7 +56,7 @@ runPreloader();
 // =========================================================================
 const scrollEngine = new DampedScrollEngine({ lambda: 6.8, wheelMultiplier: 1.05 });
 const contourField = new ContourField(document.getElementById('contour-canvas'));
-const frontiersHero = new TopologyHero(document.getElementById('frontiers-hero-canvas'));
+const frontiersHero = new FrontiersHero(document.getElementById('frontiers-hero-canvas'));
 const soundEngine = new SoundEngine();
 
 // Audio Toggle Pill & Master Volume Fader (shared localStorage key)
@@ -547,7 +551,7 @@ let lastAxisText = '';
 let lastPlateText = '';
 let lastVelText = '';
 let lastProgText = '';
-let lastIsDark = false;
+let lastIsDark = true;
 
 function updateSnapFromTrack() {
   if (metrics.mode !== 'snap' || !galleryTrack) return;
@@ -584,9 +588,9 @@ function jumpToPlate(idx) {
   }
 }
 
-document.querySelectorAll('[data-rail-jump]').forEach((btn) => {
+document.querySelectorAll('[data-rail-jump], [data-peak-jump]').forEach((btn) => {
   btn.addEventListener('click', () => {
-    const idx = parseInt(btn.getAttribute('data-rail-jump'), 10);
+    const idx = parseInt(btn.getAttribute('data-rail-jump') ?? btn.getAttribute('data-peak-jump'), 10);
     if (!Number.isNaN(idx)) jumpToPlate(idx);
   });
 });
@@ -688,8 +692,8 @@ scrollEngine.onUpdate(({ scrollY, velocity, progress, dt }) => {
     }
   }
 
-  // Dark / Light HUD Adaptation
-  const isDarkBand = (scrollY >= metrics.manTop && scrollY < metrics.runwayTop - 40) || scrollY >= metrics.atlasTop;
+  // Dark / Light HUD Adaptation (Act I Cathedral + Act II Manifesto + Act V Dark Atlas)
+  const isDarkBand = scrollY < metrics.runwayTop - 40 || scrollY >= metrics.atlasTop;
   if (isDarkBand !== lastIsDark) {
     hudHeader.classList.toggle('is-dark', isDarkBand);
     lastIsDark = isDarkBand;
