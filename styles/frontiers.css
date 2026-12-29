@@ -1,18 +1,321 @@
 /* ==========================================================================
-   MATH // GALLERY · VOL. 04 MILLENNIUM FRONTIERS — Addendum Stylesheet
-   Layers cleanly onto styles/gallery.css · Strict Alabaster / Obsidian / Klein
+   MATH // GALLERY · VOL. 04 MILLENNIUM FRONTIERS — Sacred Sanctuary Edition
+   Deep Obsidian Cathedral Hero + ≤5% Astronomical Brass (#C8A96A) Hairlines
+   + High-Readability Alabaster Exhibition Plates with Roman Monumental Stamps
    ========================================================================== */
 
-.frontiers-page #frontiers-hero-canvas {
-  width: min(700px, 86vw);
-  height: min(680px, 78vh);
-  height: min(680px, 78dvh);
-  display: block;
+:root {
+  --sanctuary-obsidian: #06080E;
+  --sanctuary-brass: #C8A96A;
+  --sanctuary-brass-soft: rgba(200, 169, 106, 0.34);
+  --sanctuary-brass-faint: rgba(200, 169, 106, 0.14);
 }
 
 /* 7 Millennium Prize Plates require 740vh pinned horizontal runway on desktop */
 .frontiers-page .gallery-runway {
   height: 740vh;
+}
+
+/* ==========================================================================
+   OPENING CATHEDRAL APERTURE PRELOADER (7 MERIDIAN BARS)
+   ========================================================================== */
+.frontiers-page .preloader {
+  background: var(--sanctuary-obsidian);
+}
+
+.frontiers-page .preloader-meta {
+  color: rgba(200, 169, 106, 0.85);
+}
+
+.sanctuary-bars {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 10px;
+  align-items: end;
+  height: 44px;
+  margin: 18px 0 12px;
+}
+
+.sanctuary-bar {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+
+.sanctuary-bar i {
+  display: block;
+  width: 2px;
+  height: 22px;
+  background: rgba(243, 244, 246, 0.14);
+  transition: background 0.35s ease, height 0.35s ease, box-shadow 0.35s ease;
+}
+
+.sanctuary-bar span {
+  font-size: 9px;
+  letter-spacing: 0.1em;
+  color: rgba(243, 244, 246, 0.32);
+  transition: color 0.35s ease;
+}
+
+.sanctuary-bar.is-lit i {
+  height: 30px;
+  background: var(--klein-bright);
+  box-shadow: 0 0 12px rgba(37, 88, 255, 0.72);
+}
+
+.sanctuary-bar.is-lit span {
+  color: rgba(243, 244, 246, 0.86);
+}
+
+.sanctuary-bar.is-solved.is-lit i {
+  height: 34px;
+  background: var(--sanctuary-brass);
+  box-shadow: 0 0 14px rgba(200, 169, 106, 0.78);
+}
+
+.sanctuary-bar.is-solved.is-lit span {
+  color: var(--sanctuary-brass);
+}
+
+/* ==========================================================================
+   ACT I · DEEP OBSIDIAN CATHEDRAL SANCTUARY HERO (FULL-BLEED WEBGL)
+   ========================================================================== */
+.frontiers-page .hero {
+  background: var(--sanctuary-obsidian);
+  color: var(--ink-light);
+  border-bottom: 1px solid var(--sanctuary-brass-faint);
+  overflow: hidden;
+}
+
+.frontiers-page .hero-frame {
+  position: relative;
+  min-height: 100vh;
+  min-height: 100dvh;
+}
+
+.frontiers-page .hero-holo-stage {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.frontiers-page #frontiers-hero-canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+/* Subtle bottom cathedral legibility veil — pure static CSS gradient, zero blur */
+.frontiers-page .hero::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to top,
+    rgba(6, 8, 14, 0.92) 0%,
+    rgba(6, 8, 14, 0.56) 28%,
+    rgba(6, 8, 14, 0.08) 58%,
+    rgba(6, 8, 14, 0.42) 100%
+  );
+  pointer-events: none;
+  z-index: 2;
+}
+
+.frontiers-page .hero-corner {
+  z-index: 4;
+  color: rgba(243, 244, 246, 0.62);
+}
+
+.frontiers-page .hero-corner span:first-child {
+  color: var(--sanctuary-brass);
+}
+
+.frontiers-page .hero-typography {
+  position: relative;
+  z-index: 4;
+  margin-top: auto;
+  padding-top: clamp(160px, 28vh, 300px);
+}
+
+.frontiers-page .hero-kicker {
+  color: rgba(243, 244, 246, 0.72);
+  gap: 12px;
+}
+
+.frontiers-page .klein-pill {
+  background: rgba(0, 47, 167, 0.85);
+  border: 1px solid var(--sanctuary-brass-soft);
+  color: #ffffff;
+  letter-spacing: 0.18em;
+}
+
+.frontiers-page .hero-title {
+  color: #F8FAFC;
+  text-shadow: 0 8px 40px rgba(0, 0, 0, 0.65);
+}
+
+.frontiers-page .hero-title .klein-text {
+  color: #4D7EFF;
+}
+
+.frontiers-page .title-sub-cn {
+  color: rgba(243, 244, 246, 0.82);
+  letter-spacing: 0.18em;
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.frontiers-page .title-sub-cn::before {
+  content: '';
+  display: inline-block;
+  width: 28px;
+  height: 1px;
+  background: var(--sanctuary-brass);
+}
+
+.frontiers-page .hero-lead {
+  color: rgba(243, 244, 246, 0.74);
+  background: rgba(6, 8, 14, 0.48);
+  border-left: 2px solid var(--sanctuary-brass);
+}
+
+.frontiers-page .hero-actions .btn-klein {
+  background: var(--klein);
+  border: 1px solid rgba(77, 126, 255, 0.55);
+  color: #ffffff;
+}
+
+.frontiers-page .hero-actions .btn-klein:hover {
+  background: var(--klein-bright);
+}
+
+.frontiers-page .hero-actions .btn-outline {
+  border-color: rgba(243, 244, 246, 0.24);
+  color: rgba(243, 244, 246, 0.88);
+  background: rgba(6, 8, 14, 0.42);
+}
+
+.frontiers-page .hero-actions .btn-outline:hover {
+  border-color: var(--sanctuary-brass);
+  color: var(--sanctuary-brass);
+}
+
+/* Seven-Peak Monumental Constellation Index Bar */
+.seven-peaks-bar {
+  position: relative;
+  z-index: 4;
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 6px;
+  margin-top: 22px;
+  padding-top: 14px;
+  border-top: 1px solid var(--sanctuary-brass-faint);
+}
+
+.peak-chip {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 3px;
+  padding: 8px 10px;
+  border: 1px solid rgba(243, 244, 246, 0.10);
+  background: rgba(9, 12, 18, 0.52);
+  color: rgba(243, 244, 246, 0.78);
+  cursor: pointer;
+  text-align: left;
+  transition: border-color 0.22s ease, background 0.22s ease, transform 0.22s ease;
+}
+
+.peak-chip:hover {
+  border-color: rgba(77, 126, 255, 0.72);
+  background: rgba(0, 47, 167, 0.26);
+  transform: translateY(-2px);
+}
+
+.peak-chip .peak-roman {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--sanctuary-brass);
+  letter-spacing: 0.08em;
+}
+
+.peak-chip .peak-name {
+  font-size: 9px;
+  letter-spacing: 0.1em;
+  color: rgba(243, 244, 246, 0.86);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 100%;
+}
+
+.peak-chip.is-solved {
+  border-color: var(--sanctuary-brass-soft);
+  background: rgba(200, 169, 106, 0.09);
+}
+
+.peak-chip.is-solved:hover {
+  border-color: var(--sanctuary-brass);
+  background: rgba(200, 169, 106, 0.18);
+}
+
+.frontiers-page .hero-scroll-cue {
+  color: rgba(243, 244, 246, 0.52);
+  margin-top: 16px;
+}
+
+.frontiers-page .scroll-line {
+  background: rgba(243, 244, 246, 0.16);
+}
+
+.frontiers-page .scroll-line i {
+  background: var(--sanctuary-brass);
+}
+
+/* ==========================================================================
+   ACT II · MANIFESTO BRASS HAIRLINE BRIDGE
+   ========================================================================== */
+.frontiers-page .manifesto {
+  background: linear-gradient(180deg, var(--sanctuary-obsidian) 0%, var(--bg-dark) 18%);
+  border-top: 1px solid var(--sanctuary-brass-soft);
+}
+
+.frontiers-page .manifesto .label-klein-bright {
+  color: var(--sanctuary-brass);
+}
+
+/* ==========================================================================
+   ACT III · EXHIBITION PLATES MONUMENTAL ROMAN NUMERAL WATERMARKS
+   ========================================================================== */
+.frontiers-page .plate-editorial {
+  position: relative;
+  overflow: hidden;
+}
+
+.frontiers-page .plate[data-roman] .plate-editorial::after {
+  content: attr(data-roman);
+  position: absolute;
+  right: 14px;
+  top: -12px;
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: clamp(92px, 10vw, 148px);
+  font-weight: 400;
+  line-height: 1;
+  color: rgba(0, 47, 167, 0.045);
+  pointer-events: none;
+  user-select: none;
+  letter-spacing: -0.02em;
+}
+
+.frontiers-page .plate[data-plate="03"] .plate-editorial::after {
+  color: rgba(200, 169, 106, 0.13);
 }
 
 .frontiers-page .curtain-menu {
@@ -42,9 +345,9 @@
 }
 
 .prize-badge.is-solved {
-  border-color: var(--klein);
-  background: var(--klein);
-  color: #ffffff;
+  border-color: var(--sanctuary-brass);
+  background: var(--sanctuary-obsidian);
+  color: var(--sanctuary-brass);
 }
 
 /* Compact inline slider block inside Plates & Zeta Lab */
@@ -140,9 +443,18 @@
   }
 }
 
+@media (max-width: 1023px) {
+  .seven-peaks-bar {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
 @media (max-width: 767px) {
-  .frontiers-page #frontiers-hero-canvas {
-    width: min(390px, 90vw);
-    height: min(360px, 46dvh);
+  .frontiers-page .hero-typography {
+    padding-top: clamp(120px, 24dvh, 210px);
+  }
+
+  .seven-peaks-bar {
+    grid-template-columns: repeat(2, 1fr);
   }
 }
